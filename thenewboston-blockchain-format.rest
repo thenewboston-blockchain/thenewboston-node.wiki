@@ -4,22 +4,22 @@ thenewboston blockchain format
 Directory structure
 ===================
 
-+------------------------------------+------------------------------------+
-| Content                            | Path                               |
-+====================================+====================================+
-| Blockchain root directory          | ``/path/to/blockchain/root/``      |
-+------------------------------------+------------------------------------+
-| `Account root files`_ directory    | ``+---account-root-files/``        |
-+------------------------------------+------------------------------------+
-| `Block chunk files`_ directory     | ``+---blocks/``                    |
-+------------------------------------+------------------------------------+
++-------------------------------------+------------------------------------+
+| Content                             | Path                               |
++=====================================+====================================+
+| Blockchain root directory           | ``/path/to/blockchain/root/``      |
++-------------------------------------+------------------------------------+
+| `Blockchain states`_ directory      | ``+---account-root-files/``        |
++-------------------------------------+------------------------------------+
+| `Block chunk files`_ directory      | ``+---blocks/``                    |
++-------------------------------------+------------------------------------+
 
 Directory nesting
 =================
 
 For filesystem access optimization files are saved to nested directories of
 ``8`` levels. It is used for storing both
-account root files and block chunk files.
+blockchain state files and block chunk files.
 
 +---------------------------------+---------------------------------------------------------------+
 | Content                         | Path                                                          |
@@ -53,8 +53,8 @@ Examples:
 Files format
 ============
 
-Both account root files and block chunk files have the same format, but different business logic
-related structure. Latter is described in sections `Account root file structure`_ and
+Both blockchain state files and block chunk files have the same format, but different business logic
+related structure. Latter is described in sections `Blockchain state structure`_ and
 `Block chunk file structure`_. This section describes general technical format regardless to
 the actual data being stored in the files.
 
@@ -74,15 +74,9 @@ Supported compression algorithms:
 Deserialization
 ---------------
 
-+-----------------------------------------+------------------------------------+-------------------------------------------------+
-| Source                                  | Deserialization step               | Result                                          |
-+=========================================+====================================+=================================================+
-| ``base-name.msgpack[.gz|bz2|xz]``       | `Decompress`_                      | MessagePack_ binary: ``base-name.msgpack``      |
-+-----------------------------------------+------------------------------------+-------------------------------------------------+
-| ``base-name.msgpack``                   | `Deserialize from MessagePack`_    | In-memory MessagePack_ compacted object         |
-+-----------------------------------------+------------------------------------+-------------------------------------------------+
-| In-memory MessagePack_ compacted object | `Uncompact`_                       | In-memory MessagePack_ object                   |
-+-----------------------------------------+------------------------------------+-------------------------------------------------+
+``base-name.msgpack[.(gz|bz2|xz)]`` === `Decompress`_ ==>
+MessagePack_ binary: ``base-name.msgpack`` === `Deserialize from MessagePack`_ ==>
+In-memory MessagePack_ compacted object === `Uncompact`_ ==> In-memory MessagePack_ object
 
 Decompress
 ^^^^^^^^^^
@@ -98,7 +92,7 @@ Just use corresponding decompression algorithm. Here is how we do it in Python::
 Deserialize from MessagePack
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-- Account root file contains a single serialized MessagePack object.
+- Blockchain state contains a single serialized MessagePack object.
 - See `Block chunk file format`_
 
 Uncompact
@@ -224,40 +218,37 @@ Convert byte array to hexadecimal representation
 
 TODO(dmu) HIGH: Get information from code which values to be converted
 
-Account root files
-==================
+Blockchain states
+=================
 
-Account root files directory
-----------------------------
+Blockchain states directory
+---------------------------
 
-Account root files are saved to ``/path/to/blockchain/root/account-root-files/``
+Blockchain states are saved to ``/path/to/blockchain/root/account-root-files/``
 in a nested directory structure as described in `Directory nesting`_ section
 
 For example, file named ``0000100199-arf.msgpack.xz`` will be saved to as
 ``/path/to/blockchain/root/0/0/0/0/1/0/0/1/0000100199-arf.msgpack.xz``
 
-Account root file structure
----------------------------
+Blockchain state structure
+--------------------------
 
-Account root filename format
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Blockchain state filename format
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Filename template is "``xxxxxxxxxx-arf.msgpack[.compressor]``"
-where "``xxxxxxxxxx``" is the last block number of the account root file and "``.compressor``" represents compression algorithm
+where "``xxxxxxxxxx``" is the last block number of the blockchain state file and "``.compressor``" represents compression algorithm
 if present.
 
 Filename example of last block number 199 compressed with LZMA compression: ``0000000199-arf.msgpack.xz``.
 
 NOTE: Initial root account file filename is ``000000000.-arf.msgpack``.
 
-Account root file format
-^^^^^^^^^^^^^^^^^^^^^^^^
+Blockchain state format
+^^^^^^^^^^^^^^^^^^^^^^^
 
-
-
-
-Account root file example
-"""""""""""""""""""""""""
+Blockchain state example
+""""""""""""""""""""""""
 
 .. code-block:: JSON
 
@@ -295,14 +286,14 @@ Account root file example
                 }
             }
         },
-        "last_block_identifier": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "last_block_identifier": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
         "last_block_number": 1,
-        "last_block_timestamp": "2021-06-19T16:52:42.295884",
-        "next_block_identifier": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5"
+        "last_block_timestamp": "2021-06-19T17:56:09.616729",
+        "next_block_identifier": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455"
     }
 
-Compacted account root file example
-"""""""""""""""""""""""""""""""""""
+Compacted blockchain state example
+""""""""""""""""""""""""""""""""""
 
 .. code-block:: JSON
 
@@ -340,16 +331,56 @@ Compacted account root file example
                 }
             }
         },
-        "li": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "li": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
         "ln": 1,
-        "lt": "2021-06-19T16:52:42.295884",
-        "ni": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5"
+        "lt": "2021-06-19T17:56:09.616729",
+        "ni": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455"
     }
+
+Format description
+""""""""""""""""""
+
+
+BlockchainState
+"""""""""""""""
+
+Historical snapshot of all account balances at any point in time
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - account_states
+     - Map like {"account_number": `AccountState`_, ...}
+     - object
+     - Yes
+   * - last_block_number
+     - Block number at which snapshot was taken
+     - integer
+     - No
+   * - last_block_identifier
+     - Block identifier at which snapshot was taken
+     - string of hexadecimal characters
+     - No
+   * - last_block_timestamp
+     - Last block timestamp
+     - string of ISO formatted datetime
+     - No
+   * - next_block_identifier
+     - Next block identifier
+     - string of hexadecimal characters
+     - No
+
+
 
 Block chunk files
 =================
 
-Account root files are saved to ``/path/to/blockchain/root/blocks/``
+Blockchain state files are saved to ``/path/to/blockchain/root/blocks/``
 in a nested directory structure as described in `Directory nesting`_ section
 
 For example, file named ``00012300000000000100-00012300000000000199-block-chunk.msgpack.xz`` will be saved to as
@@ -489,24 +520,6 @@ CoinTransferSignedChangeRequestMessage
 
 Coin transfer request message
 
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Type
-     - Is mandatory
-
-   * - balance_lock
-     - Sender balance lock
-     - string of hexadecimal characters
-     - Yes
-   * - txs
-     - List of transactions: `CoinTransferTransaction`_
-     - array
-     - Yes
-
-
 
 **Block example**
 
@@ -514,7 +527,7 @@ Coin transfer request message
 
     {
         "message": {
-            "block_identifier": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+            "block_identifier": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
@@ -540,7 +553,7 @@ Coin transfer request message
                 "signature": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b",
                 "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
             },
-            "timestamp": "2021-06-19T16:52:42.295884",
+            "timestamp": "2021-06-19T17:56:09.616729",
             "updated_account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
@@ -557,8 +570,8 @@ Coin transfer request message
                 }
             }
         },
-        "message_hash": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5",
-        "signature": "eb88ba7f822c393a002ea32aab20b649040fe80ad39cf78a981737c41cfc77a8b5383307a0735261a2956d26bf97dc87d3546f4d16295c363f359ad838894008",
+        "message_hash": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455",
+        "signature": "abcafaa72145958038334c5f50bd8f14017dfe72c23321fbad7a54af5e249b4876fcd1513c860237d2216f7ae9600623107e70ae381ffd21ed6e0513b5c86b05",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -570,7 +583,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
     {
         "m": {
-            "bi": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+            "bi": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
             "bn": 1,
             "bt": "ct",
             "tr": {
@@ -596,7 +609,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
                 "si": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
             },
-            "ts": "2021-06-19T16:52:42.295884",
+            "ts": "2021-06-19T17:56:09.616729",
             "u": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
@@ -613,17 +626,41 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5",
+        "mh": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "eb88ba7f822c393a002ea32aab20b649040fe80ad39cf78a981737c41cfc77a8b5383307a0735261a2956d26bf97dc87d3546f4d16295c363f359ad838894008"
+        "si": "abcafaa72145958038334c5f50bd8f14017dfe72c23321fbad7a54af5e249b4876fcd1513c860237d2216f7ae9600623107e70ae381ffd21ed6e0513b5c86b05"
     }
 
+
+
+**Format description**
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - balance_lock
+     - Sender balance lock
+     - string of hexadecimal characters
+     - Yes
+   * - txs
+     - List of transactions: `CoinTransferTransaction`_
+     - array
+     - Yes
 
 
 CoinTransferTransaction
 '''''''''''''''''''''''
 
 Coin transfer between accounts
+
+
+
+**Format description**
 
 .. list-table::
    :header-rows: 1
@@ -651,26 +688,10 @@ Coin transfer between accounts
      - No
 
 
-
-
 NodeDeclarationSignedChangeRequestMessage
 '''''''''''''''''''''''''''''''''''''''''
 
 Network address registration signed change request message
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Type
-     - Is mandatory
-
-   * - node
-     - Node
-     - `Node`_
-     - Yes
-
 
 
 **Block example**
@@ -695,7 +716,7 @@ Network address registration signed change request message
                 "signature": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05",
                 "signer": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
             },
-            "timestamp": "2021-06-19T16:52:42.289274",
+            "timestamp": "2021-06-19T17:56:09.610478",
             "updated_account_states": {
                 "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
                     "node": {
@@ -708,8 +729,8 @@ Network address registration signed change request message
                 }
             }
         },
-        "message_hash": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
-        "signature": "a499adc469284f751f7973e9577cda77053396b342a58dfb2efff709e93e05864db0f39eec74371280031b086b3c98c58e359fce3cf7e8225e8cfdc282e25605",
+        "message_hash": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
+        "signature": "7c6112c959b47c15f9ce9179b22a3e02557d4d758fefc81e1d2daca9cb072056d98e7b513a5fce793bb812351ed3b5ab1ae94d66201545e9bc84e8b9c2232c02",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -737,7 +758,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 "s": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9",
                 "si": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05"
             },
-            "ts": "2021-06-19T16:52:42.289274",
+            "ts": "2021-06-19T17:56:09.610478",
             "u": {
                 "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
                     "n": {
@@ -750,11 +771,27 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "mh": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "a499adc469284f751f7973e9577cda77053396b342a58dfb2efff709e93e05864db0f39eec74371280031b086b3c98c58e359fce3cf7e8225e8cfdc282e25605"
+        "si": "7c6112c959b47c15f9ce9179b22a3e02557d4d758fefc81e1d2daca9cb072056d98e7b513a5fce793bb812351ed3b5ab1ae94d66201545e9bc84e8b9c2232c02"
     }
 
+
+
+**Format description**
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - node
+     - Node
+     - `Node`_
+     - Yes
 
 
 
