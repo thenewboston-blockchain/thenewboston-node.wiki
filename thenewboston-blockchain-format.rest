@@ -1,1 +1,825 @@
-!!!thenewboston blockchain format
+thenewboston blockchain format
+******************************
+
+Directory structure
+===================
+
++------------------------------------+------------------------------------+
+| Content                            | Path                               |
++====================================+====================================+
+| Blockchain root directory          | ``/path/to/blockchain/root/``      |
++------------------------------------+------------------------------------+
+| `Account root files`_ directory    | ``+---account-root-files/``        |
++------------------------------------+------------------------------------+
+| `Block chunk files`_ directory     | ``+---blocks/``                    |
++------------------------------------+------------------------------------+
+
+Directory nesting
+=================
+
+For filesystem access optimization files are saved to nested directories of
+``8`` levels. It is used for storing both
+account root files and block chunk files.
+
++---------------------------------+---------------------------------------------------------------+
+| Content                         | Path                                                          |
++=================================+===============================================================+
+| A root directory                | ``/path/to/blockchain/root/file-type-specific-directory``     |
++---------------------------------+---------------------------------------------------------------+
+| 0 level subdirectory            | ``+---0-th character of filename``                            |
++---------------------------------+---------------------------------------------------------------+
+| 1 level subdirectory            | ``.  +---1-th character of filename``                         |
++---------------------------------+---------------------------------------------------------------+
+| 2 level subdirectory            | ``.     +---2-th character of filename``                      |
++---------------------------------+---------------------------------------------------------------+
+| 3 level subdirectory            | ``.        +---3-th character of filename``                   |
++---------------------------------+---------------------------------------------------------------+
+| 4 level subdirectory            | ``.           +---4-th character of filename``                |
++---------------------------------+---------------------------------------------------------------+
+| 5 level subdirectory            | ``.              +---5-th character of filename``             |
++---------------------------------+---------------------------------------------------------------+
+| 6 level subdirectory            | ``.                 +---6-th character of filename``          |
++---------------------------------+---------------------------------------------------------------+
+| 7 level subdirectory            | ``.                    +---7-th character of filename``       |
++---------------------------------+---------------------------------------------------------------+
+
+
+Examples:
+
+- ``0000100199-arf.msgpack.xz`` to be saved to ``/path/to/blockchain/root/0/0/0/0/1/0/0/1/0000100199-arf.msgpack.xz``
+- ``00012300000000000100-00012300000000000199-block-chunk.msgpack.xz`` to be saved to as
+  ``/path/to/blockchain/root/0/0/0/1/2/3/0/0/00012300000000000100-00012300000000000199-block-chunk.msgpack.xz``
+
+Files format
+============
+
+Both account root files and block chunk files have the same format, but different business logic
+related structure. Latter is described in sections `Account root file structure`_ and
+`Block chunk file structure`_. This section describes general technical format regardless to
+the actual data being stored in the files.
+
+General filename template is ``base-name.msgpack[.compressor]``:
+
+- ``base-name`` is specific to file type and described in other sections
+- ``.msgpack`` denotes that data is stored in MessagePack_ format
+- ``.compressor`` represents compression algorithm if present
+
+Supported compression algorithms:
+
+- gz
+- bz2
+- xz
+
+
+Deserialization
+---------------
+
++-----------------------------------------+------------------------------------+-------------------------------------------------+
+| Source                                  | Deserialization step               | Result                                          |
++=========================================+====================================+=================================================+
+| ``base-name.msgpack[.gz|bz2|xz]``       | `Decompress`_                      | MessagePack_ binary: ``base-name.msgpack``      |
++-----------------------------------------+------------------------------------+-------------------------------------------------+
+| ``base-name.msgpack``                   | `Deserialize from MessagePack`_    | In-memory MessagePack_ compacted object         |
++-----------------------------------------+------------------------------------+-------------------------------------------------+
+| In-memory MessagePack_ compacted object | `Uncompact`_                       | In-memory MessagePack_ object                   |
++-----------------------------------------+------------------------------------+-------------------------------------------------+
+
+Decompress
+^^^^^^^^^^
+
+Just use corresponding decompression algorithm. Here is how we do it in Python::
+
+    DECOMPRESSION_FUNCTIONS = {
+        'gz': gzip.decompress,
+        'bz2': bz2.decompress,
+        'xz': lzma.decompress,
+    }
+
+Deserialize from MessagePack
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Account root file contains a single serialized MessagePack object.
+- See `Block chunk file format`_
+
+Uncompact
+^^^^^^^^^
+
+Restore human readable key names
+""""""""""""""""""""""""""""""""
+.. list-table::
+   :header-rows: 1
+
+   * - Compact (short) key name
+     - Rename
+     - Humanized (long) key name
+
+
+   * - a
+     - ->
+     - account_states
+
+   * - at
+     - ->
+     - amount
+
+   * - b
+     - ->
+     - balance
+
+   * - bl
+     - ->
+     - balance_lock
+
+   * - bi
+     - ->
+     - block_identifier
+
+   * - bn
+     - ->
+     - block_number
+
+   * - bt
+     - ->
+     - block_type
+
+   * - f
+     - ->
+     - fee
+
+   * - fac
+     - ->
+     - fee_account
+
+   * - fa
+     - ->
+     - fee_amount
+
+   * - li
+     - ->
+     - last_block_identifier
+
+   * - ln
+     - ->
+     - last_block_number
+
+   * - lt
+     - ->
+     - last_block_timestamp
+
+   * - mm
+     - ->
+     - memo
+
+   * - m
+     - ->
+     - message
+
+   * - mh
+     - ->
+     - message_hash
+
+   * - na
+     - ->
+     - network_addresses
+
+   * - ni
+     - ->
+     - next_block_identifier
+
+   * - n
+     - ->
+     - node
+
+   * - r
+     - ->
+     - recipient
+
+   * - si
+     - ->
+     - signature
+
+   * - tr
+     - ->
+     - signed_change_request
+
+   * - s
+     - ->
+     - signer
+
+   * - ts
+     - ->
+     - timestamp
+
+   * - t
+     - ->
+     - txs
+
+   * - u
+     - ->
+     - updated_account_states
+
+
+Convert byte array to hexadecimal representation
+""""""""""""""""""""""""""""""""""""""""""""""""
+
+TODO(dmu) HIGH: Get information from code which values to be converted
+
+Account root files
+==================
+
+Account root files directory
+----------------------------
+
+Account root files are saved to ``/path/to/blockchain/root/account-root-files/``
+in a nested directory structure as described in `Directory nesting`_ section
+
+For example, file named ``0000100199-arf.msgpack.xz`` will be saved to as
+``/path/to/blockchain/root/0/0/0/0/1/0/0/1/0000100199-arf.msgpack.xz``
+
+Account root file structure
+---------------------------
+
+Account root filename format
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Filename template is "``xxxxxxxxxx-arf.msgpack[.compressor]``"
+where "``xxxxxxxxxx``" is the last block number of the account root file and "``.compressor``" represents compression algorithm
+if present.
+
+Filename example of last block number 199 compressed with LZMA compression: ``0000000199-arf.msgpack.xz``.
+
+NOTE: Initial root account file filename is ``000000000.-arf.msgpack``.
+
+Account root file format
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+Account root file example
+"""""""""""""""""""""""""
+
+.. code-block:: JSON
+
+    {
+        "account_states": {
+            "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                "balance": 281474976709449,
+                "balance_lock": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+            },
+            "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
+                "node": {
+                    "fee_account": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
+                    "fee_amount": 4,
+                    "network_addresses": [
+                        "https://pv-non-existing.thenewboston.com:8000",
+                        "http://78.107.238.40:8000"
+                    ],
+                    "node_type": "PRIMARY_VALIDATOR"
+                }
+            },
+            "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
+                "balance": 1200
+            },
+            "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
+                "balance": 4
+            },
+            "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                "balance": 3,
+                "node": {
+                    "fee_amount": 3,
+                    "network_addresses": [
+                        "https://node42-non-existing.thenewboston.com:8000",
+                        "http://78.107.238.42:8000"
+                    ]
+                }
+            }
+        },
+        "last_block_identifier": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "last_block_number": 1,
+        "last_block_timestamp": "2021-06-19T16:52:42.295884",
+        "next_block_identifier": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5"
+    }
+
+Compacted account root file example
+"""""""""""""""""""""""""""""""""""
+
+.. code-block:: JSON
+
+    {
+        "a": {
+            "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                "b": 281474976709449,
+                "bl": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+            },
+            "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
+                "n": {
+                    "fa": 4,
+                    "fac": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
+                    "na": [
+                        "https://pv-non-existing.thenewboston.com:8000",
+                        "http://78.107.238.40:8000"
+                    ],
+                    "node_type": "PRIMARY_VALIDATOR"
+                }
+            },
+            "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
+                "b": 1200
+            },
+            "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
+                "b": 4
+            },
+            "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                "b": 3,
+                "n": {
+                    "fa": 3,
+                    "na": [
+                        "https://node42-non-existing.thenewboston.com:8000",
+                        "http://78.107.238.42:8000"
+                    ]
+                }
+            }
+        },
+        "li": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "ln": 1,
+        "lt": "2021-06-19T16:52:42.295884",
+        "ni": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5"
+    }
+
+Block chunk files
+=================
+
+Account root files are saved to ``/path/to/blockchain/root/blocks/``
+in a nested directory structure as described in `Directory nesting`_ section
+
+For example, file named ``00012300000000000100-00012300000000000199-block-chunk.msgpack.xz`` will be saved to as
+``/path/to/blockchain/root/0/0/0/1/2/3/0/0/00012300000000000100-00012300000000000199-block-chunk.msgpack.xz``
+
+Block chunk file structure
+--------------------------
+
+Block chunk filename format
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Filename template is "``xxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyy-block-chunk.msgpack[.compressor]``"
+where "``xxxxxxxxxxxxxxxxxxxx``" is the first block number of the block chunk file,
+"``yyyyyyyyyyyyyyyyyyyy``" is the last block number of the block chunk file
+and "``.compressor``" represents compression algorithm if present.
+
+Filename example of block chunk file for block from 100 to 199 compressed with LZMA compression: ``00000000000000000100-00000000000000000199-block-chunk.msgpack``
+
+
+Block chunk file format
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Block chunk file contains multiple streamed serialized MessagePack objects: each block is
+serialized and the MessagePack_ binary appended to the file (it is NOT a serializes array
+of blocks).
+
+Block structure
+^^^^^^^^^^^^^^^
+
+
+Block
+"""""
+
+Blocks represent a description of change to the network.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - signer
+     - Signer account number
+     - string of hexadecimal characters
+     - Yes
+   * - message
+     - Message
+     - `BlockMessage`_
+     - Yes
+   * - signature
+     - Message signature
+     - string of hexadecimal characters
+     - No
+   * - message_hash
+     - Message hash
+     - string of hexadecimal characters
+     - No
+
+
+BlockMessage
+""""""""""""
+
+Contains requested changes in the network like transfer of coins, etc...
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - block_type
+     - Block type
+     - string
+     - Yes
+   * - signed_change_request
+     - Signed change request
+     - `SignedChangeRequest`_
+     - Yes
+   * - timestamp
+     - Timestamp
+     - string of ISO formatted datetime
+     - Yes
+   * - block_number
+     - Block number
+     - integer
+     - Yes
+   * - block_identifier
+     - Block identifier
+     - string of hexadecimal characters
+     - Yes
+   * - updated_account_states
+     - Updated account states: {"account_number": `AccountState`_, ...}
+     - object
+     - Yes
+
+
+SignedChangeRequest
+"""""""""""""""""""
+
+SignedChangeRequest(signer: thenewboston_node.core.utils.types.hexstr, message: thenewboston_node.business_logic.models.signed_change_request_message.base.SignedChangeRequestMessage, signature: Optional[thenewboston_node.core.utils.types.hexstr] = None)
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - signer
+     - Signer account number
+     - string of hexadecimal characters
+     - Yes
+   * - message
+     - Message
+     - `SignedChangeRequestMessage`_
+     - Yes
+   * - signature
+     - Message signature
+     - string of hexadecimal characters
+     - No
+
+
+
+SignedChangeRequestMessage
+""""""""""""""""""""""""""
+
+SignedChangeRequestMessage is a base type for the following subtypes.
+
+
+CoinTransferSignedChangeRequestMessage
+''''''''''''''''''''''''''''''''''''''
+
+Coin transfer request message
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - balance_lock
+     - Sender balance lock
+     - string of hexadecimal characters
+     - Yes
+   * - txs
+     - List of transactions: `CoinTransferTransaction`_
+     - array
+     - Yes
+
+
+
+**Block example**
+
+.. code-block:: JSON
+
+    {
+        "message": {
+            "block_identifier": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+            "block_number": 1,
+            "block_type": "ct",
+            "signed_change_request": {
+                "message": {
+                    "balance_lock": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
+                    "txs": [
+                        {
+                            "amount": 1200,
+                            "recipient": "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135"
+                        },
+                        {
+                            "amount": 4,
+                            "fee": true,
+                            "recipient": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001"
+                        },
+                        {
+                            "amount": 3,
+                            "fee": true,
+                            "recipient": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
+                        }
+                    ]
+                },
+                "signature": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b",
+                "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
+            },
+            "timestamp": "2021-06-19T16:52:42.295884",
+            "updated_account_states": {
+                "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                    "balance": 281474976709449,
+                    "balance_lock": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+                },
+                "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
+                    "balance": 1200
+                },
+                "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
+                    "balance": 4
+                },
+                "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                    "balance": 3
+                }
+            }
+        },
+        "message_hash": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5",
+        "signature": "eb88ba7f822c393a002ea32aab20b649040fe80ad39cf78a981737c41cfc77a8b5383307a0735261a2956d26bf97dc87d3546f4d16295c363f359ad838894008",
+        "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
+    }
+
+**Compacted block example**
+
+Byte arrays are shown as hexadecimals for representation purposes:
+
+.. code-block:: JSON
+
+    {
+        "m": {
+            "bi": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+            "bn": 1,
+            "bt": "ct",
+            "tr": {
+                "m": {
+                    "bl": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
+                    "t": [
+                        {
+                            "at": 1200,
+                            "r": "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135"
+                        },
+                        {
+                            "at": 4,
+                            "f": true,
+                            "r": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001"
+                        },
+                        {
+                            "at": 3,
+                            "f": true,
+                            "r": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
+                        }
+                    ]
+                },
+                "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
+                "si": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
+            },
+            "ts": "2021-06-19T16:52:42.295884",
+            "u": {
+                "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                    "b": 281474976709449,
+                    "bl": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+                },
+                "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
+                    "b": 1200
+                },
+                "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
+                    "b": 4
+                },
+                "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                    "b": 3
+                }
+            }
+        },
+        "mh": "c3528748763d8244e82720f0e49bffbead591dbe1b16bfd4749512b928cfa3c5",
+        "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
+        "si": "eb88ba7f822c393a002ea32aab20b649040fe80ad39cf78a981737c41cfc77a8b5383307a0735261a2956d26bf97dc87d3546f4d16295c363f359ad838894008"
+    }
+
+
+
+CoinTransferTransaction
+'''''''''''''''''''''''
+
+Coin transfer between accounts
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - recipient
+     - Recipient account number
+     - string of hexadecimal characters
+     - Yes
+   * - amount
+     - Amount
+     - integer
+     - Yes
+   * - fee
+     - Set if transaction is fee
+     - bool
+     - No
+   * - memo
+     - Memo
+     - string
+     - No
+
+
+
+
+NodeDeclarationSignedChangeRequestMessage
+'''''''''''''''''''''''''''''''''''''''''
+
+Network address registration signed change request message
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - node
+     - Node
+     - `Node`_
+     - Yes
+
+
+
+**Block example**
+
+.. code-block:: JSON
+
+    {
+        "message": {
+            "block_identifier": "49f7a912c43c6de797bd9aee077645a93a12b36de3e0431a873a2faf9c189ca4",
+            "block_number": 0,
+            "block_type": "nd",
+            "signed_change_request": {
+                "message": {
+                    "node": {
+                        "fee_amount": 3,
+                        "network_addresses": [
+                            "https://node42-non-existing.thenewboston.com:8000",
+                            "http://78.107.238.42:8000"
+                        ]
+                    }
+                },
+                "signature": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05",
+                "signer": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
+            },
+            "timestamp": "2021-06-19T16:52:42.289274",
+            "updated_account_states": {
+                "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                    "node": {
+                        "fee_amount": 3,
+                        "network_addresses": [
+                            "https://node42-non-existing.thenewboston.com:8000",
+                            "http://78.107.238.42:8000"
+                        ]
+                    }
+                }
+            }
+        },
+        "message_hash": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "signature": "a499adc469284f751f7973e9577cda77053396b342a58dfb2efff709e93e05864db0f39eec74371280031b086b3c98c58e359fce3cf7e8225e8cfdc282e25605",
+        "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
+    }
+
+**Compacted block example**
+
+Byte arrays are shown as hexadecimals for representation purposes:
+
+.. code-block:: JSON
+
+    {
+        "m": {
+            "bi": "49f7a912c43c6de797bd9aee077645a93a12b36de3e0431a873a2faf9c189ca4",
+            "bn": 0,
+            "bt": "nd",
+            "tr": {
+                "m": {
+                    "n": {
+                        "fa": 3,
+                        "na": [
+                            "https://node42-non-existing.thenewboston.com:8000",
+                            "http://78.107.238.42:8000"
+                        ]
+                    }
+                },
+                "s": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9",
+                "si": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05"
+            },
+            "ts": "2021-06-19T16:52:42.289274",
+            "u": {
+                "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                    "n": {
+                        "fa": 3,
+                        "na": [
+                            "https://node42-non-existing.thenewboston.com:8000",
+                            "http://78.107.238.42:8000"
+                        ]
+                    }
+                }
+            }
+        },
+        "mh": "14f3918c9b4e0619bcf6ce0cf26a777da763b3b33f673095666e642dca71e5b7",
+        "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
+        "si": "a499adc469284f751f7973e9577cda77053396b342a58dfb2efff709e93e05864db0f39eec74371280031b086b3c98c58e359fce3cf7e8225e8cfdc282e25605"
+    }
+
+
+
+
+Common models structure
+=======================
+
+
+AccountState
+------------
+
+Account state
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - balance
+     - Balance
+     - integer
+     - No
+   * - balance_lock
+     - Balance lock
+     - string of hexadecimal characters
+     - No
+   * - node
+     - Node
+     - `Node`_
+     - No
+
+
+Node
+----
+
+Node(identifier: thenewboston_node.core.utils.types.hexstr, network_addresses: list, fee_amount: int, fee_account: Optional[thenewboston_node.core.utils.types.hexstr] = None)
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Is mandatory
+
+   * - identifier
+     - Identifier
+     - string of hexadecimal characters
+     - Yes
+   * - network_addresses
+     - Network addresses
+     - array
+     - Yes
+   * - fee_amount
+     - Fee amount
+     - integer
+     - Yes
+   * - fee_account
+     - Fee account
+     - string of hexadecimal characters
+     - No
+
+
+
+.. Links targets
+.. _MessagePack: https://msgpack.org/
