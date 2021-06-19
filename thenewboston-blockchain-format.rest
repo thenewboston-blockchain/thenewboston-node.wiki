@@ -9,7 +9,7 @@ Directory structure
 +=====================================+====================================+
 | Blockchain root directory           | ``/path/to/blockchain/root/``      |
 +-------------------------------------+------------------------------------+
-| `Blockchain states`_ directory      | ``+---account-root-files/``        |
+| `Blockchain state files`_ directory | ``+---account-root-files/``        |
 +-------------------------------------+------------------------------------+
 | `Block chunk files`_ directory      | ``+---blocks/``                    |
 +-------------------------------------+------------------------------------+
@@ -216,13 +216,13 @@ Restore human readable key names
 Convert byte array to hexadecimal representation
 """"""""""""""""""""""""""""""""""""""""""""""""
 
-TODO(dmu) HIGH: Get information from code which values to be converted
+All fields of `hexstr`_ type are the objects for such conversion.
 
-Blockchain states
-=================
+Blockchain state files
+======================
 
-Blockchain states directory
----------------------------
+Blockchain state files directory
+--------------------------------
 
 Blockchain states are saved to ``/path/to/blockchain/root/account-root-files/``
 in a nested directory structure as described in `Directory nesting`_ section
@@ -286,10 +286,10 @@ Blockchain state example
                 }
             }
         },
-        "last_block_identifier": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
+        "last_block_identifier": "8cfd725fd6c9180f08d1e683b75e17bda8068e59e14f90ef653ddd072fb5034f",
         "last_block_number": 1,
-        "last_block_timestamp": "2021-06-19T17:56:09.616729",
-        "next_block_identifier": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455"
+        "last_block_timestamp": "2021-06-19T22:41:52.529970",
+        "next_block_identifier": "329c8a7402258c78504bc46d82802e0710009026dae725453a3b2b1bffcd037e"
     }
 
 Compacted blockchain state example
@@ -331,10 +331,10 @@ Compacted blockchain state example
                 }
             }
         },
-        "li": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
+        "li": "8cfd725fd6c9180f08d1e683b75e17bda8068e59e14f90ef653ddd072fb5034f",
         "ln": 1,
-        "lt": "2021-06-19T17:56:09.616729",
-        "ni": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455"
+        "lt": "2021-06-19T22:41:52.529970",
+        "ni": "329c8a7402258c78504bc46d82802e0710009026dae725453a3b2b1bffcd037e"
     }
 
 Format description
@@ -355,8 +355,8 @@ Historical snapshot of all account balances at any point in time
      - Is mandatory
 
    * - account_states
-     - Map like {"account_number": `AccountState`_, ...}
-     - object
+     - Account number to account state map
+     - object[`hexstr`_, `AccountState`_]
      - Yes
    * - last_block_number
      - Block number at which snapshot was taken
@@ -364,15 +364,15 @@ Historical snapshot of all account balances at any point in time
      - No
    * - last_block_identifier
      - Block identifier at which snapshot was taken
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
    * - last_block_timestamp
      - Last block timestamp
-     - string of ISO formatted datetime
+     - `datetime`_
      - No
    * - next_block_identifier
      - Next block identifier
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
 
 
@@ -426,7 +426,7 @@ Blocks represent a description of change to the network.
 
    * - signer
      - Signer account number
-     - string of hexadecimal characters
+     - `hexstr`_
      - Yes
    * - message
      - Message
@@ -434,11 +434,11 @@ Blocks represent a description of change to the network.
      - Yes
    * - signature
      - Message signature
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
    * - message_hash
      - Message hash
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
 
 
@@ -465,7 +465,7 @@ Contains requested changes in the network like transfer of coins, etc...
      - Yes
    * - timestamp
      - Timestamp
-     - string of ISO formatted datetime
+     - `datetime`_
      - Yes
    * - block_number
      - Block number
@@ -473,11 +473,11 @@ Contains requested changes in the network like transfer of coins, etc...
      - Yes
    * - block_identifier
      - Block identifier
-     - string of hexadecimal characters
+     - `hexstr`_
      - Yes
    * - updated_account_states
      - Updated account states: {"account_number": `AccountState`_, ...}
-     - object
+     - object[`hexstr`_, `AccountState`_]
      - Yes
 
 
@@ -496,7 +496,7 @@ SignedChangeRequest(signer: thenewboston_node.core.utils.types.hexstr, message: 
 
    * - signer
      - Signer account number
-     - string of hexadecimal characters
+     - `hexstr`_
      - Yes
    * - message
      - Message
@@ -504,7 +504,7 @@ SignedChangeRequest(signer: thenewboston_node.core.utils.types.hexstr, message: 
      - Yes
    * - signature
      - Message signature
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
 
 
@@ -512,7 +512,13 @@ SignedChangeRequest(signer: thenewboston_node.core.utils.types.hexstr, message: 
 SignedChangeRequestMessage
 """"""""""""""""""""""""""
 
-SignedChangeRequestMessage is a base type for the following subtypes.
+SignedChangeRequestMessage is a base type for the following subtypes:
+
+
+- `CoinTransferSignedChangeRequestMessage`_
+
+- `NodeDeclarationSignedChangeRequestMessage`_
+
 
 
 CoinTransferSignedChangeRequestMessage
@@ -527,7 +533,7 @@ Coin transfer request message
 
     {
         "message": {
-            "block_identifier": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
+            "block_identifier": "8cfd725fd6c9180f08d1e683b75e17bda8068e59e14f90ef653ddd072fb5034f",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
@@ -553,7 +559,7 @@ Coin transfer request message
                 "signature": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b",
                 "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
             },
-            "timestamp": "2021-06-19T17:56:09.616729",
+            "timestamp": "2021-06-19T22:41:52.529970",
             "updated_account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
@@ -570,8 +576,8 @@ Coin transfer request message
                 }
             }
         },
-        "message_hash": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455",
-        "signature": "abcafaa72145958038334c5f50bd8f14017dfe72c23321fbad7a54af5e249b4876fcd1513c860237d2216f7ae9600623107e70ae381ffd21ed6e0513b5c86b05",
+        "message_hash": "329c8a7402258c78504bc46d82802e0710009026dae725453a3b2b1bffcd037e",
+        "signature": "7809517a5842cfbf228932858a0b80545d9ccd2b51d79fced0a54b72838bec52a01d55e650e4e5e7e480523137212da1c477255010c5db8408ace8d32fe50d04",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -583,7 +589,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
     {
         "m": {
-            "bi": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
+            "bi": "8cfd725fd6c9180f08d1e683b75e17bda8068e59e14f90ef653ddd072fb5034f",
             "bn": 1,
             "bt": "ct",
             "tr": {
@@ -609,7 +615,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
                 "si": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
             },
-            "ts": "2021-06-19T17:56:09.616729",
+            "ts": "2021-06-19T22:41:52.529970",
             "u": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
@@ -626,9 +632,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "5df8ec940ccf4f420644011f8328c65bced57c36c1b96f9b99f5ec2b04dcc455",
+        "mh": "329c8a7402258c78504bc46d82802e0710009026dae725453a3b2b1bffcd037e",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "abcafaa72145958038334c5f50bd8f14017dfe72c23321fbad7a54af5e249b4876fcd1513c860237d2216f7ae9600623107e70ae381ffd21ed6e0513b5c86b05"
+        "si": "7809517a5842cfbf228932858a0b80545d9ccd2b51d79fced0a54b72838bec52a01d55e650e4e5e7e480523137212da1c477255010c5db8408ace8d32fe50d04"
     }
 
 
@@ -645,11 +651,11 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
    * - balance_lock
      - Sender balance lock
-     - string of hexadecimal characters
+     - `hexstr`_
      - Yes
    * - txs
      - List of transactions: `CoinTransferTransaction`_
-     - array
+     - array[`CoinTransferTransaction`_]
      - Yes
 
 
@@ -672,7 +678,7 @@ Coin transfer between accounts
 
    * - recipient
      - Recipient account number
-     - string of hexadecimal characters
+     - `hexstr`_
      - Yes
    * - amount
      - Amount
@@ -716,7 +722,7 @@ Network address registration signed change request message
                 "signature": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05",
                 "signer": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
             },
-            "timestamp": "2021-06-19T17:56:09.610478",
+            "timestamp": "2021-06-19T22:41:52.520559",
             "updated_account_states": {
                 "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
                     "node": {
@@ -729,8 +735,8 @@ Network address registration signed change request message
                 }
             }
         },
-        "message_hash": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
-        "signature": "7c6112c959b47c15f9ce9179b22a3e02557d4d758fefc81e1d2daca9cb072056d98e7b513a5fce793bb812351ed3b5ab1ae94d66201545e9bc84e8b9c2232c02",
+        "message_hash": "8cfd725fd6c9180f08d1e683b75e17bda8068e59e14f90ef653ddd072fb5034f",
+        "signature": "c1a4e7821f28898103b9640c722c3da665ab07bbde022d20d5c783d796315424289cc1868ff38afe4faced3f88da5b394e69314c9744282e2f6c32de83066205",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -758,7 +764,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 "s": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9",
                 "si": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05"
             },
-            "ts": "2021-06-19T17:56:09.610478",
+            "ts": "2021-06-19T22:41:52.520559",
             "u": {
                 "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
                     "n": {
@@ -771,9 +777,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "b8253ea67e1ff60197a8add376516b85f3905ed2bfffde3a3f22898c7f54d830",
+        "mh": "8cfd725fd6c9180f08d1e683b75e17bda8068e59e14f90ef653ddd072fb5034f",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "7c6112c959b47c15f9ce9179b22a3e02557d4d758fefc81e1d2daca9cb072056d98e7b513a5fce793bb812351ed3b5ab1ae94d66201545e9bc84e8b9c2232c02"
+        "si": "c1a4e7821f28898103b9640c722c3da665ab07bbde022d20d5c783d796315424289cc1868ff38afe4faced3f88da5b394e69314c9744282e2f6c32de83066205"
     }
 
 
@@ -795,8 +801,16 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
 
 
-Common models structure
-=======================
+Common types and models structure
+=================================
+
+hexstr
+------
+A string of hexadecimal characters
+
+datetime
+--------
+A string of `ISO formatted datetime <https://en.wikipedia.org/wiki/ISO_8601>`_
 
 
 AccountState
@@ -818,7 +832,7 @@ Account state
      - No
    * - balance_lock
      - Balance lock
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
    * - node
      - Node
@@ -841,11 +855,11 @@ Node(identifier: thenewboston_node.core.utils.types.hexstr, network_addresses: l
 
    * - identifier
      - Identifier
-     - string of hexadecimal characters
+     - `hexstr`_
      - Yes
    * - network_addresses
      - Network addresses
-     - array
+     - array[string]
      - Yes
    * - fee_amount
      - Fee amount
@@ -853,7 +867,7 @@ Node(identifier: thenewboston_node.core.utils.types.hexstr, network_addresses: l
      - Yes
    * - fee_account
      - Fee account
-     - string of hexadecimal characters
+     - `hexstr`_
      - No
 
 
