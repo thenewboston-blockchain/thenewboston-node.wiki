@@ -256,7 +256,7 @@ Blockchain state example
         "account_states": {
             "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                 "balance": 281474976709449,
-                "balance_lock": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+                "balance_lock": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
             },
             "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                 "node": {
@@ -288,7 +288,7 @@ Blockchain state example
         "last_block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "last_block_number": 1,
         "last_block_timestamp": "2021-06-19T23:15:45.575678",
-        "next_block_identifier": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
+        "next_block_identifier": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023"
     }
 
 Compacted blockchain state example
@@ -300,7 +300,7 @@ Compacted blockchain state example
         "a": {
             "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                 "b": 281474976709449,
-                "bl": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+                "bl": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
             },
             "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                 "n": {
@@ -332,7 +332,7 @@ Compacted blockchain state example
         "li": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "ln": 1,
         "lt": "2021-06-19T23:15:45.575678",
-        "ni": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
+        "ni": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023"
     }
 
 Format description
@@ -350,27 +350,33 @@ Blockchain state
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - account_states
      - Account number to account state map
      - object[`hexstr`_, `AccountState`_]
+     - {"00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {}}
      - Yes
    * - last_block_number
      - Block number at which snapshot was taken
      - integer
+     - 5
      - No
    * - last_block_identifier
      - Block identifier at which snapshot was taken
      - `hexstr`_
+     - "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7"
      - No
    * - last_block_timestamp
      - Last block timestamp
      - `datetime`_
+     - "2021-05-19T10:34:05.054106"
      - No
    * - next_block_identifier
      - Next block identifier
      - `hexstr`_
+     - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - No
 
 
@@ -408,6 +414,22 @@ of blocks).
 Block structure
 ^^^^^^^^^^^^^^^
 
+Block types
+"""""""""""
+
+.. list-table::
+   :header-rows: 1
+
+   * - Type
+     - Value
+
+   * - Coin transfer
+     - "ct"
+
+   * - Node declaration
+     - "nd"
+
+
 
 Block
 """""
@@ -420,23 +442,28 @@ Blocks represent a description of change to the network.
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - signer
      - Signer account number
      - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
    * - message
      - Message
      - `BlockMessage`_
+     - 
      - Yes
    * - signature
      - Message signature
      - `hexstr`_
+     - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
      - No
    * - message_hash
      - Message hash
      - `hexstr`_
+     - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - No
 
 
@@ -451,31 +478,38 @@ Block message
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - block_type
-     - Block type
+     - One of the `Block types`_
      - string
+     - "ct"
      - Yes
    * - signed_change_request
      - Signed change request
      - `SignedChangeRequest`_
+     - 
      - Yes
    * - timestamp
      - Timestamp
      - `datetime`_
+     - "2021-06-20T12:41:02.994406"
      - Yes
    * - block_number
      - Block number
      - integer
+     - 3
      - Yes
    * - block_identifier
      - Block identifier
      - `hexstr`_
+     - "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7"
      - Yes
    * - updated_account_states
-     - Updated account states: {"account_number": `AccountState`_, ...}
+     - Updated account states
      - object[`hexstr`_, `AccountState`_]
+     - {"657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {}}
      - Yes
 
 
@@ -490,19 +524,23 @@ Signed change request
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - signer
      - Signer account number
      - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
    * - message
      - Message
      - `SignedChangeRequestMessage`_
+     - 
      - Yes
    * - signature
      - Message signature
      - `hexstr`_
+     - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
      - No
 
 
@@ -540,6 +578,7 @@ Coin transfer signed change request message
                     "txs": [
                         {
                             "amount": 1200,
+                            "memo": "For candy",
                             "recipient": "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135"
                         },
                         {
@@ -554,14 +593,14 @@ Coin transfer signed change request message
                         }
                     ]
                 },
-                "signature": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b",
+                "signature": "cf7d18901bbdc99993353ede7ff001a51c685774828114b8e6cb04e49de9cf1d980b7012a294320aeab1c88c8e3f8cbf583dbe4d64285aa1ea386d41d9962b0a",
                 "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
             },
             "timestamp": "2021-06-19T23:15:45.575678",
             "updated_account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
-                    "balance_lock": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+                    "balance_lock": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
                 },
                 "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
                     "balance": 1200
@@ -574,8 +613,8 @@ Coin transfer signed change request message
                 }
             }
         },
-        "message_hash": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709",
-        "signature": "9eeff0f5387cee0557d65efdccf4bb5feb0f5944d3133e57589160a2b4600e074c6918721b77090debed7dfdab5f1ae30d4c709dcade4b3e68878c08f921f00b",
+        "message_hash": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023",
+        "signature": "fc0ee2f8fb523512ddf0ec9830cfa21eb4be66f994f894fa28a37d2856958d05bd7035d4b91baab4f95c2a5dd27878852240f27d012ed2682e0fa317e35b4805",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -596,6 +635,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     "t": [
                         {
                             "at": 1200,
+                            "mm": "For candy",
                             "r": "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135"
                         },
                         {
@@ -611,13 +651,13 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     ]
                 },
                 "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
-                "si": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
+                "si": "cf7d18901bbdc99993353ede7ff001a51c685774828114b8e6cb04e49de9cf1d980b7012a294320aeab1c88c8e3f8cbf583dbe4d64285aa1ea386d41d9962b0a"
             },
             "ts": "2021-06-19T23:15:45.575678",
             "u": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
-                    "bl": "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
+                    "bl": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
                 },
                 "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
                     "b": 1200
@@ -630,9 +670,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709",
+        "mh": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "9eeff0f5387cee0557d65efdccf4bb5feb0f5944d3133e57589160a2b4600e074c6918721b77090debed7dfdab5f1ae30d4c709dcade4b3e68878c08f921f00b"
+        "si": "fc0ee2f8fb523512ddf0ec9830cfa21eb4be66f994f894fa28a37d2856958d05bd7035d4b91baab4f95c2a5dd27878852240f27d012ed2682e0fa317e35b4805"
     }
 
 
@@ -645,15 +685,18 @@ Byte arrays are shown as hexadecimals for representation purposes:
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - balance_lock
      - Sender balance lock
      - `hexstr`_
+     - "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
      - Yes
    * - txs
      - List of transactions: `CoinTransferTransaction`_
      - array[`CoinTransferTransaction`_]
+     - 
      - Yes
 
 
@@ -672,23 +715,28 @@ Coin transfer transaction
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - recipient
      - Recipient account number
      - `hexstr`_
+     - "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135"
      - Yes
    * - amount
      - Amount
      - integer
+     - 1200
      - Yes
    * - fee
      - Set if transaction is fee
      - bool
+     - true
      - No
    * - memo
      - Memo
      - string
+     - "For candy"
      - No
 
 
@@ -790,11 +838,13 @@ Byte arrays are shown as hexadecimals for representation purposes:
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - node
      - Node
      - `Node`_
+     - 
      - Yes
 
 
@@ -808,7 +858,7 @@ A string of hexadecimal characters
 
 datetime
 --------
-A string of `ISO formatted datetime <https://en.wikipedia.org/wiki/ISO_8601>`_
+A string of `ISO formatted <https://en.wikipedia.org/wiki/ISO_8601>`_ UTC datetime without timezone part.
 
 
 AccountState
@@ -822,19 +872,23 @@ Account state
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - balance
      - Balance
      - integer
+     - 3000
      - No
    * - balance_lock
      - Balance lock
      - `hexstr`_
+     - "ce20609f5c89dc9803f1c75a77c9e4b19b4f3c2c9cc690ff9966edd2b07d9130"
      - No
    * - node
      - Node
      - `Node`_
+     - 
      - No
 
 
@@ -849,23 +903,28 @@ Node
    * - Name
      - Description
      - Type
+     - Example value
      - Is mandatory
 
    * - identifier
      - Identifier
      - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
    * - network_addresses
      - Network addresses
      - array[string]
+     - ["https://pv-non-existing.thenewboston.com:8000"]
      - Yes
    * - fee_amount
      - Fee amount
      - integer
+     - 4
      - Yes
    * - fee_account
      - Fee account
      - `hexstr`_
+     - "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001"
      - No
 
 
