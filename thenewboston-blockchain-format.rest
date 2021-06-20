@@ -136,10 +136,6 @@ Restore human readable key names
      - ->
      - block_type
 
-   * - f
-     - ->
-     - fee
-
    * - fac
      - ->
      - fee_account
@@ -147,6 +143,10 @@ Restore human readable key names
    * - fa
      - ->
      - fee_amount
+
+   * - f
+     - ->
+     - is_fee
 
    * - li
      - ->
@@ -256,7 +256,7 @@ Blockchain state example
         "account_states": {
             "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                 "balance": 281474976709449,
-                "balance_lock": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
+                "balance_lock": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
             },
             "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                 "node": {
@@ -288,7 +288,7 @@ Blockchain state example
         "last_block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "last_block_number": 1,
         "last_block_timestamp": "2021-06-19T23:15:45.575678",
-        "next_block_identifier": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023"
+        "next_block_identifier": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8"
     }
 
 Compacted blockchain state example
@@ -300,7 +300,7 @@ Compacted blockchain state example
         "a": {
             "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                 "b": 281474976709449,
-                "bl": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
+                "bl": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
             },
             "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                 "n": {
@@ -332,7 +332,7 @@ Compacted blockchain state example
         "li": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "ln": 1,
         "lt": "2021-06-19T23:15:45.575678",
-        "ni": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023"
+        "ni": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8"
     }
 
 Format description
@@ -583,24 +583,24 @@ Coin transfer signed change request message
                         },
                         {
                             "amount": 4,
-                            "fee": true,
+                            "is_fee": true,
                             "recipient": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001"
                         },
                         {
                             "amount": 3,
-                            "fee": true,
+                            "is_fee": true,
                             "recipient": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
                         }
                     ]
                 },
-                "signature": "cf7d18901bbdc99993353ede7ff001a51c685774828114b8e6cb04e49de9cf1d980b7012a294320aeab1c88c8e3f8cbf583dbe4d64285aa1ea386d41d9962b0a",
+                "signature": "5b35ac7be946d1f47fa9ee2f6fc7c177bacc3665f5ab8d4063787212192e723438feef21379a6a1a021cebfe66642df222a69f5b231395ed93746e6981e6bc0e",
                 "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
             },
             "timestamp": "2021-06-19T23:15:45.575678",
             "updated_account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
-                    "balance_lock": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
+                    "balance_lock": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
                 },
                 "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
                     "balance": 1200
@@ -613,8 +613,8 @@ Coin transfer signed change request message
                 }
             }
         },
-        "message_hash": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023",
-        "signature": "fc0ee2f8fb523512ddf0ec9830cfa21eb4be66f994f894fa28a37d2856958d05bd7035d4b91baab4f95c2a5dd27878852240f27d012ed2682e0fa317e35b4805",
+        "message_hash": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
+        "signature": "7004a3410169f19256e54f384dda2b854b4966da643d4cf61e5f93fc50a0527f2059e634ca4a54a3de506560564105fbc287f6ec8c7273bc57f06719724c7b0a",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -651,13 +651,13 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     ]
                 },
                 "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
-                "si": "cf7d18901bbdc99993353ede7ff001a51c685774828114b8e6cb04e49de9cf1d980b7012a294320aeab1c88c8e3f8cbf583dbe4d64285aa1ea386d41d9962b0a"
+                "si": "5b35ac7be946d1f47fa9ee2f6fc7c177bacc3665f5ab8d4063787212192e723438feef21379a6a1a021cebfe66642df222a69f5b231395ed93746e6981e6bc0e"
             },
             "ts": "2021-06-19T23:15:45.575678",
             "u": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
-                    "bl": "b77e81816da7a5eb0d69a57b2edbda93671eb2c089fccbf1975cbc04cf650090"
+                    "bl": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
                 },
                 "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
                     "b": 1200
@@ -670,9 +670,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "2877d85c895abb6b6df0fb9690020339e5b1728f282fc64a104e07bd9d5f3023",
+        "mh": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "fc0ee2f8fb523512ddf0ec9830cfa21eb4be66f994f894fa28a37d2856958d05bd7035d4b91baab4f95c2a5dd27878852240f27d012ed2682e0fa317e35b4805"
+        "si": "7004a3410169f19256e54f384dda2b854b4966da643d4cf61e5f93fc50a0527f2059e634ca4a54a3de506560564105fbc287f6ec8c7273bc57f06719724c7b0a"
     }
 
 
@@ -728,8 +728,8 @@ Coin transfer transaction
      - integer
      - 1200
      - Yes
-   * - fee
-     - Set if transaction is fee
+   * - is_fee
+     - Is fee
      - bool
      - true
      - No
