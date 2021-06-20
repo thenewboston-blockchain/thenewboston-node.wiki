@@ -265,8 +265,7 @@ Blockchain state example
                     "network_addresses": [
                         "https://pv-non-existing.thenewboston.com:8000",
                         "http://78.107.238.40:8000"
-                    ],
-                    "node_type": "PRIMARY_VALIDATOR"
+                    ]
                 }
             },
             "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
@@ -286,10 +285,10 @@ Blockchain state example
                 }
             }
         },
-        "last_block_identifier": "4cdab8dfac9885cb51cdd9e01c0e3cae2817a83c7123b172a53705b5906ba481",
+        "last_block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "last_block_number": 1,
         "last_block_timestamp": "2021-06-19T23:15:45.575678",
-        "next_block_identifier": "8a581bbb66b23bbbdceab5da9f8125c9fbd8a6794edbcdb77e1287205e5d00f3"
+        "next_block_identifier": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
     }
 
 Compacted blockchain state example
@@ -310,8 +309,7 @@ Compacted blockchain state example
                     "na": [
                         "https://pv-non-existing.thenewboston.com:8000",
                         "http://78.107.238.40:8000"
-                    ],
-                    "node_type": "PRIMARY_VALIDATOR"
+                    ]
                 }
             },
             "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
@@ -331,10 +329,10 @@ Compacted blockchain state example
                 }
             }
         },
-        "li": "4cdab8dfac9885cb51cdd9e01c0e3cae2817a83c7123b172a53705b5906ba481",
+        "li": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "ln": 1,
         "lt": "2021-06-19T23:15:45.575678",
-        "ni": "8a581bbb66b23bbbdceab5da9f8125c9fbd8a6794edbcdb77e1287205e5d00f3"
+        "ni": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
     }
 
 Format description
@@ -533,7 +531,7 @@ Coin transfer signed change request message
 
     {
         "message": {
-            "block_identifier": "4cdab8dfac9885cb51cdd9e01c0e3cae2817a83c7123b172a53705b5906ba481",
+            "block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
@@ -576,8 +574,8 @@ Coin transfer signed change request message
                 }
             }
         },
-        "message_hash": "8a581bbb66b23bbbdceab5da9f8125c9fbd8a6794edbcdb77e1287205e5d00f3",
-        "signature": "654cf3af54ad4dc0c1af13af0d9beae2dd4dcc63794e87e180d43de261e16f84183eea86d30836ed86e43ff7e8c492756c408ef0438059183dbeda0e62a09c09",
+        "message_hash": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709",
+        "signature": "9eeff0f5387cee0557d65efdccf4bb5feb0f5944d3133e57589160a2b4600e074c6918721b77090debed7dfdab5f1ae30d4c709dcade4b3e68878c08f921f00b",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -589,7 +587,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
     {
         "m": {
-            "bi": "4cdab8dfac9885cb51cdd9e01c0e3cae2817a83c7123b172a53705b5906ba481",
+            "bi": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
             "bn": 1,
             "bt": "ct",
             "tr": {
@@ -632,9 +630,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "8a581bbb66b23bbbdceab5da9f8125c9fbd8a6794edbcdb77e1287205e5d00f3",
+        "mh": "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "654cf3af54ad4dc0c1af13af0d9beae2dd4dcc63794e87e180d43de261e16f84183eea86d30836ed86e43ff7e8c492756c408ef0438059183dbeda0e62a09c09"
+        "si": "9eeff0f5387cee0557d65efdccf4bb5feb0f5944d3133e57589160a2b4600e074c6918721b77090debed7dfdab5f1ae30d4c709dcade4b3e68878c08f921f00b"
     }
 
 
@@ -706,7 +704,7 @@ Node declaration signed change request message
 
     {
         "message": {
-            "block_identifier": "49f7a912c43c6de797bd9aee077645a93a12b36de3e0431a873a2faf9c189ca4",
+            "block_identifier": "fc732be1cb94df074b5ec95b3d532d88c9a021781c303b4bac0ac0ee1d8f9c78",
             "block_number": 0,
             "block_type": "nd",
             "signed_change_request": {
@@ -735,8 +733,8 @@ Node declaration signed change request message
                 }
             }
         },
-        "message_hash": "4cdab8dfac9885cb51cdd9e01c0e3cae2817a83c7123b172a53705b5906ba481",
-        "signature": "d40fc0c99948c3d4b5cd2fd27bd008a0daeac532bad7c15bfdbfeecf29482a586e271b84ba95d7770d33a279cfd96caceb3118784a02aa35da2a59a51ee5930f",
+        "message_hash": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+        "signature": "547ed032b88c745fc92d95d6b9cc85b9467a9e7f30a07e86ce85d46db0260744b224f91c7ef65afd0aec268b8b6004f22db053237a8d442e03d84ad7b62d2105",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -748,7 +746,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
     {
         "m": {
-            "bi": "49f7a912c43c6de797bd9aee077645a93a12b36de3e0431a873a2faf9c189ca4",
+            "bi": "fc732be1cb94df074b5ec95b3d532d88c9a021781c303b4bac0ac0ee1d8f9c78",
             "bn": 0,
             "bt": "nd",
             "tr": {
@@ -777,9 +775,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "4cdab8dfac9885cb51cdd9e01c0e3cae2817a83c7123b172a53705b5906ba481",
+        "mh": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "d40fc0c99948c3d4b5cd2fd27bd008a0daeac532bad7c15bfdbfeecf29482a586e271b84ba95d7770d33a279cfd96caceb3118784a02aa35da2a59a51ee5930f"
+        "si": "547ed032b88c745fc92d95d6b9cc85b9467a9e7f30a07e86ce85d46db0260744b224f91c7ef65afd0aec268b8b6004f22db053237a8d442e03d84ad7b62d2105"
     }
 
 
