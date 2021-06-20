@@ -286,10 +286,10 @@ Blockchain state example
                 }
             }
         },
-        "last_block_identifier": "61326ad3504f329fb4cfaee34b31694e7b90fd0c22fd63fab504327a2c5c0f82",
+        "last_block_identifier": "5ac6c0d880324b5cb3b5f8dd339873ace7f3336a7445dc7a5744e9056f9497ac",
         "last_block_number": 1,
-        "last_block_timestamp": "2021-06-19T23:13:22.003468",
-        "next_block_identifier": "513d41d95416f2e5941bec4ff1d2ed9b7b1ef01d221a291914a49d498d6b21cb"
+        "last_block_timestamp": "2021-06-20T11:19:56.059328",
+        "next_block_identifier": "493d5d7be29c609bc653ac4f8d1934f61f658ece5614296e7cb32670ced562f3"
     }
 
 Compacted blockchain state example
@@ -331,10 +331,10 @@ Compacted blockchain state example
                 }
             }
         },
-        "li": "61326ad3504f329fb4cfaee34b31694e7b90fd0c22fd63fab504327a2c5c0f82",
+        "li": "5ac6c0d880324b5cb3b5f8dd339873ace7f3336a7445dc7a5744e9056f9497ac",
         "ln": 1,
-        "lt": "2021-06-19T23:13:22.003468",
-        "ni": "513d41d95416f2e5941bec4ff1d2ed9b7b1ef01d221a291914a49d498d6b21cb"
+        "lt": "2021-06-20T11:19:56.059328",
+        "ni": "493d5d7be29c609bc653ac4f8d1934f61f658ece5614296e7cb32670ced562f3"
     }
 
 Format description
@@ -344,7 +344,7 @@ Format description
 BlockchainState
 """""""""""""""
 
-Historical snapshot of all account balances at any point in time
+Blockchain state
 
 .. list-table::
    :header-rows: 1
@@ -445,7 +445,7 @@ Blocks represent a description of change to the network.
 BlockMessage
 """"""""""""
 
-Contains requested changes in the network like transfer of coins, etc...
+Block message
 
 .. list-table::
    :header-rows: 1
@@ -484,7 +484,7 @@ Contains requested changes in the network like transfer of coins, etc...
 SignedChangeRequest
 """""""""""""""""""
 
-SignedChangeRequest(signer: thenewboston_node.core.utils.types.hexstr, message: thenewboston_node.business_logic.models.signed_change_request_message.base.SignedChangeRequestMessage, signature: Optional[thenewboston_node.core.utils.types.hexstr] = None)
+Signed change request
 
 .. list-table::
    :header-rows: 1
@@ -524,7 +524,7 @@ SignedChangeRequestMessage is a base type for the following subtypes:
 CoinTransferSignedChangeRequestMessage
 ''''''''''''''''''''''''''''''''''''''
 
-Coin transfer request message
+Coin transfer signed change request message
 
 
 **Block example**
@@ -533,7 +533,7 @@ Coin transfer request message
 
     {
         "message": {
-            "block_identifier": "61326ad3504f329fb4cfaee34b31694e7b90fd0c22fd63fab504327a2c5c0f82",
+            "block_identifier": "5ac6c0d880324b5cb3b5f8dd339873ace7f3336a7445dc7a5744e9056f9497ac",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
@@ -559,7 +559,7 @@ Coin transfer request message
                 "signature": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b",
                 "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
             },
-            "timestamp": "2021-06-19T23:13:22.003468",
+            "timestamp": "2021-06-20T11:19:56.059328",
             "updated_account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
@@ -576,8 +576,8 @@ Coin transfer request message
                 }
             }
         },
-        "message_hash": "513d41d95416f2e5941bec4ff1d2ed9b7b1ef01d221a291914a49d498d6b21cb",
-        "signature": "222ddff7656d0c486e41c4b9be9c2a927a1390ccfd5cca3700508ceddd460897ec896215eb7e66b6c643dd24427910cda759665fd122471d0afa7839500efb0b",
+        "message_hash": "493d5d7be29c609bc653ac4f8d1934f61f658ece5614296e7cb32670ced562f3",
+        "signature": "1850d38511d1005c67e04edab1b2d934bbd1001254806809c7ecf43175b1ee1e8d48c7d148f44763d91e00a3ca3d9277d3d385348407f2e3963eb5f53ece8909",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -589,7 +589,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 
     {
         "m": {
-            "bi": "61326ad3504f329fb4cfaee34b31694e7b90fd0c22fd63fab504327a2c5c0f82",
+            "bi": "5ac6c0d880324b5cb3b5f8dd339873ace7f3336a7445dc7a5744e9056f9497ac",
             "bn": 1,
             "bt": "ct",
             "tr": {
@@ -615,7 +615,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
                 "si": "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
             },
-            "ts": "2021-06-19T23:13:22.003468",
+            "ts": "2021-06-20T11:19:56.059328",
             "u": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
@@ -632,9 +632,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "513d41d95416f2e5941bec4ff1d2ed9b7b1ef01d221a291914a49d498d6b21cb",
+        "mh": "493d5d7be29c609bc653ac4f8d1934f61f658ece5614296e7cb32670ced562f3",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "222ddff7656d0c486e41c4b9be9c2a927a1390ccfd5cca3700508ceddd460897ec896215eb7e66b6c643dd24427910cda759665fd122471d0afa7839500efb0b"
+        "si": "1850d38511d1005c67e04edab1b2d934bbd1001254806809c7ecf43175b1ee1e8d48c7d148f44763d91e00a3ca3d9277d3d385348407f2e3963eb5f53ece8909"
     }
 
 
@@ -662,7 +662,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 CoinTransferTransaction
 '''''''''''''''''''''''
 
-Coin transfer between accounts
+Coin transfer transaction
 
 
 
@@ -697,7 +697,7 @@ Coin transfer between accounts
 NodeDeclarationSignedChangeRequestMessage
 '''''''''''''''''''''''''''''''''''''''''
 
-Network address registration signed change request message
+Node declaration signed change request message
 
 
 **Block example**
@@ -722,7 +722,7 @@ Network address registration signed change request message
                 "signature": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05",
                 "signer": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
             },
-            "timestamp": "2021-06-19T23:13:21.996423",
+            "timestamp": "2021-06-20T11:19:56.051212",
             "updated_account_states": {
                 "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
                     "node": {
@@ -735,8 +735,8 @@ Network address registration signed change request message
                 }
             }
         },
-        "message_hash": "61326ad3504f329fb4cfaee34b31694e7b90fd0c22fd63fab504327a2c5c0f82",
-        "signature": "2c15a1a8fb3233866c3e850a4f8cb8c958d41a6f974256cec4cc608f7f3e9363a141ea03b845c8b0652e7e5bedfa393a295fa00b5c247ce9e2dd44d986bf6807",
+        "message_hash": "5ac6c0d880324b5cb3b5f8dd339873ace7f3336a7445dc7a5744e9056f9497ac",
+        "signature": "1732f45b005ee86f6e343b6683bb23a62df1b1607e336348f9f43a88d3c80784b4ca9043e8ef12fcedea52bd352ef079033e86e62d0217f900f29e0d3d26b30e",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -764,7 +764,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 "s": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9",
                 "si": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05"
             },
-            "ts": "2021-06-19T23:13:21.996423",
+            "ts": "2021-06-20T11:19:56.051212",
             "u": {
                 "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
                     "n": {
@@ -777,9 +777,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "61326ad3504f329fb4cfaee34b31694e7b90fd0c22fd63fab504327a2c5c0f82",
+        "mh": "5ac6c0d880324b5cb3b5f8dd339873ace7f3336a7445dc7a5744e9056f9497ac",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "2c15a1a8fb3233866c3e850a4f8cb8c958d41a6f974256cec4cc608f7f3e9363a141ea03b845c8b0652e7e5bedfa393a295fa00b5c247ce9e2dd44d986bf6807"
+        "si": "1732f45b005ee86f6e343b6683bb23a62df1b1607e336348f9f43a88d3c80784b4ca9043e8ef12fcedea52bd352ef079033e86e62d0217f900f29e0d3d26b30e"
     }
 
 
@@ -843,7 +843,7 @@ Account state
 Node
 ----
 
-Node(identifier: thenewboston_node.core.utils.types.hexstr, network_addresses: list, fee_amount: int, fee_account: Optional[thenewboston_node.core.utils.types.hexstr] = None)
+Node
 
 .. list-table::
    :header-rows: 1
