@@ -144,6 +144,10 @@ Restore human readable key names
      - ->
      - fee_amount
 
+   * - h
+     - ->
+     - hash
+
    * - f
      - ->
      - is_fee
@@ -167,10 +171,6 @@ Restore human readable key names
    * - m
      - ->
      - message
-
-   * - mh
-     - ->
-     - message_hash
 
    * - na
      - ->
@@ -460,8 +460,8 @@ Blocks represent a description of change to the network.
      - `hexstr`_
      - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
      - Yes
-   * - message_hash
-     - Message hash
+   * - hash
+     - Hash
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - Yes
@@ -568,6 +568,7 @@ Coin transfer signed change request message
 .. code-block:: JSON
 
     {
+        "hash": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
         "message": {
             "block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
             "block_number": 1,
@@ -613,7 +614,6 @@ Coin transfer signed change request message
                 }
             }
         },
-        "message_hash": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
         "signature": "7004a3410169f19256e54f384dda2b854b4966da643d4cf61e5f93fc50a0527f2059e634ca4a54a3de506560564105fbc287f6ec8c7273bc57f06719724c7b0a",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
@@ -625,6 +625,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
+        "h": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
         "m": {
             "bi": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
             "bn": 1,
@@ -670,7 +671,6 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
         "si": "7004a3410169f19256e54f384dda2b854b4966da643d4cf61e5f93fc50a0527f2059e634ca4a54a3de506560564105fbc287f6ec8c7273bc57f06719724c7b0a"
     }
@@ -729,7 +729,7 @@ Coin transfer transaction
      - 1200
      - Yes
    * - is_fee
-     - Is fee
+     - Is fee?
      - bool
      - true
      - No
@@ -751,6 +751,7 @@ Node declaration signed change request message
 .. code-block:: JSON
 
     {
+        "hash": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "message": {
             "block_identifier": "fc732be1cb94df074b5ec95b3d532d88c9a021781c303b4bac0ac0ee1d8f9c78",
             "block_number": 0,
@@ -781,7 +782,6 @@ Node declaration signed change request message
                 }
             }
         },
-        "message_hash": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "signature": "547ed032b88c745fc92d95d6b9cc85b9467a9e7f30a07e86ce85d46db0260744b224f91c7ef65afd0aec268b8b6004f22db053237a8d442e03d84ad7b62d2105",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
@@ -793,6 +793,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
+        "h": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "m": {
             "bi": "fc732be1cb94df074b5ec95b3d532d88c9a021781c303b4bac0ac0ee1d8f9c78",
             "bn": 0,
@@ -823,7 +824,6 @@ Byte arrays are shown as hexadecimals for representation purposes:
                 }
             }
         },
-        "mh": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
         "si": "547ed032b88c745fc92d95d6b9cc85b9467a9e7f30a07e86ce85d46db0260744b224f91c7ef65afd0aec268b8b6004f22db053237a8d442e03d84ad7b62d2105"
     }
