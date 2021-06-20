@@ -359,22 +359,22 @@ Blockchain state
      - {"00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {}}
      - Yes
    * - last_block_number
-     - Block number at which snapshot was taken
+     - Number of the last block included into the blockchain state (optional for blockchain genesis state)
      - integer
      - 5
      - No
    * - last_block_identifier
-     - Block identifier at which snapshot was taken
+     - Identifier of the last block included into the blockchain state (optional for blockchain genesis state)
      - `hexstr`_
      - "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7"
      - No
    * - last_block_timestamp
-     - Last block timestamp
+     - Timestamp of the last block included into the blockchain state (optional for blockchain genesis state)
      - `datetime`_
      - "2021-05-19T10:34:05.054106"
      - No
    * - next_block_identifier
-     - Next block identifier
+     - Identifier of the next block to be added on top of the blockchain state (optional for blockchain genesis state, blockchain state hash is used as next block identifier in this case)
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - No
@@ -459,12 +459,12 @@ Blocks represent a description of change to the network.
      - Message signature
      - `hexstr`_
      - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
-     - No
+     - Yes
    * - message_hash
      - Message hash
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
-     - No
+     - Yes
 
 
 BlockMessage
@@ -541,7 +541,7 @@ Signed change request
      - Message signature
      - `hexstr`_
      - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
-     - No
+     - Yes
 
 
 
