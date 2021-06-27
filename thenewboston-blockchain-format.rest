@@ -9,7 +9,7 @@ Directory structure
 +=====================================+====================================+
 | Blockchain root directory           | ``/path/to/blockchain/root/``      |
 +-------------------------------------+------------------------------------+
-| `Blockchain state files`_ directory | ``+---account-root-files/``        |
+| `Blockchain state files`_ directory | ``+---blockchain-states/``         |
 +-------------------------------------+------------------------------------+
 | `Block chunk files`_ directory      | ``+---blocks/``                    |
 +-------------------------------------+------------------------------------+
@@ -224,7 +224,7 @@ Blockchain state files
 Blockchain state files directory
 --------------------------------
 
-Blockchain states are saved to ``/path/to/blockchain/root/account-root-files/``
+Blockchain states are saved to ``/path/to/blockchain/root/blockchain-states/``
 in a nested directory structure as described in `Directory nesting`_ section
 
 For example, file named ``0000100199-arf.msgpack.xz`` will be saved to as
