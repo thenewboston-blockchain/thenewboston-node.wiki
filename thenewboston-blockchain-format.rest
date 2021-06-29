@@ -282,10 +282,10 @@ Blockchain state example
                 }
             }
         },
-        "last_block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+        "last_block_identifier": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
         "last_block_number": 1,
         "last_block_timestamp": "2021-06-19T23:15:45.575678",
-        "next_block_identifier": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8"
+        "next_block_identifier": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be"
     }
 
 Compacted blockchain state example
@@ -326,10 +326,10 @@ Compacted blockchain state example
                 }
             }
         },
-        "li": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+        "li": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
         "ln": 1,
         "lt": "2021-06-19T23:15:45.575678",
-        "ni": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8"
+        "ni": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be"
     }
 
 Format description
@@ -565,9 +565,9 @@ Coin transfer signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
+        "hash": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be",
         "message": {
-            "block_identifier": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+            "block_identifier": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
@@ -611,7 +611,7 @@ Coin transfer signed change request message
                 }
             }
         },
-        "signature": "7004a3410169f19256e54f384dda2b854b4966da643d4cf61e5f93fc50a0527f2059e634ca4a54a3de506560564105fbc287f6ec8c7273bc57f06719724c7b0a",
+        "signature": "2ec019ff8756fc3dac39d6840003376e84c9bb4f61e2ed4ff10e29da47684ae676c0e3d6c8118560844788fe0eb6d58d37bf8659d56248360953a93971fabc0a",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -622,9 +622,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "d6a6abe37ede9a6be76077dc003931dd852a47816fbcc31a5e4104f98e5990f8",
+        "h": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be",
         "m": {
-            "bi": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+            "bi": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
             "bn": 1,
             "bt": "ct",
             "tr": {
@@ -669,7 +669,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "7004a3410169f19256e54f384dda2b854b4966da643d4cf61e5f93fc50a0527f2059e634ca4a54a3de506560564105fbc287f6ec8c7273bc57f06719724c7b0a"
+        "si": "2ec019ff8756fc3dac39d6840003376e84c9bb4f61e2ed4ff10e29da47684ae676c0e3d6c8118560844788fe0eb6d58d37bf8659d56248360953a93971fabc0a"
     }
 
 
@@ -748,7 +748,7 @@ Node declaration signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+        "hash": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
         "message": {
             "block_identifier": "fc732be1cb94df074b5ec95b3d532d88c9a021781c303b4bac0ac0ee1d8f9c78",
             "block_number": 0,
@@ -763,7 +763,7 @@ Node declaration signed change request message
                         ]
                     }
                 },
-                "signature": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05",
+                "signature": "6d02306f31433af00993f3016b2950d850be2db9541f449867776a90e8d32688974c8f3f491b22d7cd1f3fcc6ed28e8cca8ac681a0cab24a5c082e772128d50c",
                 "signer": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
             },
             "timestamp": "2021-06-19T23:13:22.003468",
@@ -779,7 +779,7 @@ Node declaration signed change request message
                 }
             }
         },
-        "signature": "547ed032b88c745fc92d95d6b9cc85b9467a9e7f30a07e86ce85d46db0260744b224f91c7ef65afd0aec268b8b6004f22db053237a8d442e03d84ad7b62d2105",
+        "signature": "29e2c70273f93cde94c172f5d2201c1e7ccf5146c5e479bd4c8da96a039152d630536ebd92071a3d16056954521b5df42b14c6a08c808e8a8808fe470334b704",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -790,7 +790,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7",
+        "h": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
         "m": {
             "bi": "fc732be1cb94df074b5ec95b3d532d88c9a021781c303b4bac0ac0ee1d8f9c78",
             "bn": 0,
@@ -806,7 +806,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     }
                 },
                 "s": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9",
-                "si": "2ac72151d222e0cccabdb93ff4a4859fb81c1850421cf54c820265571f8c4e5fd0de019c4889e0955f1322aa6b3f98457dc52256657b9fb4472861274366de05"
+                "si": "6d02306f31433af00993f3016b2950d850be2db9541f449867776a90e8d32688974c8f3f491b22d7cd1f3fcc6ed28e8cca8ac681a0cab24a5c082e772128d50c"
             },
             "ts": "2021-06-19T23:13:22.003468",
             "u": {
@@ -822,7 +822,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "547ed032b88c745fc92d95d6b9cc85b9467a9e7f30a07e86ce85d46db0260744b224f91c7ef65afd0aec268b8b6004f22db053237a8d442e03d84ad7b62d2105"
+        "si": "29e2c70273f93cde94c172f5d2201c1e7ccf5146c5e479bd4c8da96a039152d630536ebd92071a3d16056954521b5df42b14c6a08c808e8a8808fe470334b704"
     }
 
 
@@ -903,11 +903,6 @@ Node
      - Example value
      - Is mandatory
 
-   * - identifier
-     - Identifier
-     - `hexstr`_
-     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
-     - Yes
    * - network_addresses
      - Network addresses
      - array[string]
@@ -918,6 +913,11 @@ Node
      - integer
      - 4
      - Yes
+   * - identifier
+     - Identifier
+     - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
+     - No
    * - fee_account
      - Fee account
      - `hexstr`_
