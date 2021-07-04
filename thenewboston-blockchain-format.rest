@@ -446,7 +446,7 @@ Block types
    * - Node declaration
      - "nd"
 
-   * - Pv schedule
+   * - Primary validator schedule
      - "pv"
 
 
