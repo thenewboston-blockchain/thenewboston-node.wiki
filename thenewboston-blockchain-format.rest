@@ -122,6 +122,10 @@ Restore human readable key names
      - ->
      - balance_lock
 
+   * - bb
+     - ->
+     - begin_block_number
+
    * - bi
      - ->
      - block_identifier
@@ -133,6 +137,10 @@ Restore human readable key names
    * - bt
      - ->
      - block_type
+
+   * - eb
+     - ->
+     - end_block_number
 
    * - fac
      - ->
@@ -181,6 +189,10 @@ Restore human readable key names
    * - n
      - ->
      - node
+
+   * - pv
+     - ->
+     - primary_validator_schedule
 
    * - r
      - ->
@@ -253,7 +265,11 @@ Blockchain state example
         "account_states": {
             "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                 "balance": 281474976709449,
-                "balance_lock": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
+                "balance_lock": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c",
+                "primary_validator_schedule": {
+                    "begin_block_number": 0,
+                    "end_block_number": 99
+                }
             },
             "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                 "node": {
@@ -282,10 +298,10 @@ Blockchain state example
                 }
             }
         },
-        "last_block_identifier": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
-        "last_block_number": 1,
-        "last_block_timestamp": "2021-06-19T23:15:45.575678",
-        "next_block_identifier": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be"
+        "last_block_identifier": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be",
+        "last_block_number": 2,
+        "last_block_timestamp": "2021-06-19T23:20:00",
+        "next_block_identifier": "a4d40c517cb7b9b4fe0d780c62995556c5b0f3204e4791431ec167ec448e5f0e"
     }
 
 Compacted blockchain state example
@@ -297,7 +313,11 @@ Compacted blockchain state example
         "a": {
             "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                 "b": 281474976709449,
-                "bl": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
+                "bl": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c",
+                "pv": {
+                    "bb": 0,
+                    "eb": 99
+                }
             },
             "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                 "n": {
@@ -326,10 +346,10 @@ Compacted blockchain state example
                 }
             }
         },
-        "li": "9500a9432d29723a7a26c7c2243c2f547210c067c1d88eb7489808f06ec4dae1",
-        "ln": 1,
-        "lt": "2021-06-19T23:15:45.575678",
-        "ni": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be"
+        "li": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be",
+        "ln": 2,
+        "lt": "2021-06-19T23:20:00",
+        "ni": "a4d40c517cb7b9b4fe0d780c62995556c5b0f3204e4791431ec167ec448e5f0e"
     }
 
 Format description
@@ -425,6 +445,9 @@ Block types
 
    * - Node declaration
      - "nd"
+
+   * - Pv schedule
+     - "pv"
 
 
 
@@ -551,6 +574,8 @@ SignedChangeRequestMessage is a base type for the following subtypes:
 - `CoinTransferSignedChangeRequestMessage`_
 
 - `NodeDeclarationSignedChangeRequestMessage`_
+
+- `PrimaryValidatorScheduleSignedChangeRequestMessage`_
 
 
 
@@ -845,6 +870,102 @@ Byte arrays are shown as hexadecimals for representation purposes:
      - Yes
 
 
+PrimaryValidatorScheduleSignedChangeRequestMessage
+''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Primary validator schedule signed change request message
+
+
+**Block example**
+
+.. code-block:: JSON
+
+    {
+        "hash": "a4d40c517cb7b9b4fe0d780c62995556c5b0f3204e4791431ec167ec448e5f0e",
+        "message": {
+            "block_identifier": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be",
+            "block_number": 2,
+            "block_type": "pv",
+            "signed_change_request": {
+                "message": {
+                    "primary_validator_schedule": {
+                        "begin_block_number": 0,
+                        "end_block_number": 99
+                    }
+                },
+                "signature": "0c46d36b292f6e06cec4834e0d6ea23ef8436ee07043f07b7cb8cd191f679c28bb1d3bbbbfedb922f13bb27ce411ab5cf8cd867290dcf26a6b5ce66bbf84a00a",
+                "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
+            },
+            "timestamp": "2021-06-19T23:20:00",
+            "updated_account_states": {
+                "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                    "primary_validator_schedule": {
+                        "begin_block_number": 0,
+                        "end_block_number": 99
+                    }
+                }
+            }
+        },
+        "signature": "5618115e55de0f4e6e1ed2cdf13a17cbe5266e5a682cc1a1f914f183eaf925efb6d5af15c90a15b89f4fc04e12b807c17a4b5d8b2318e82accaa245b71bb640c",
+        "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
+    }
+
+**Compacted block example**
+
+Byte arrays are shown as hexadecimals for representation purposes:
+
+.. code-block:: JSON
+
+    {
+        "h": "a4d40c517cb7b9b4fe0d780c62995556c5b0f3204e4791431ec167ec448e5f0e",
+        "m": {
+            "bi": "a54bcd8bb0637baa4580dcf8010ee3f78d6691b6154bd0b83af14318da3102be",
+            "bn": 2,
+            "bt": "pv",
+            "tr": {
+                "m": {
+                    "pv": {
+                        "bb": 0,
+                        "eb": 99
+                    }
+                },
+                "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
+                "si": "0c46d36b292f6e06cec4834e0d6ea23ef8436ee07043f07b7cb8cd191f679c28bb1d3bbbbfedb922f13bb27ce411ab5cf8cd867290dcf26a6b5ce66bbf84a00a"
+            },
+            "ts": "2021-06-19T23:20:00",
+            "u": {
+                "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                    "pv": {
+                        "bb": 0,
+                        "eb": 99
+                    }
+                }
+            }
+        },
+        "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
+        "si": "5618115e55de0f4e6e1ed2cdf13a17cbe5266e5a682cc1a1f914f183eaf925efb6d5af15c90a15b89f4fc04e12b807c17a4b5d8b2318e82accaa245b71bb640c"
+    }
+
+
+
+**Format description**
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Example value
+     - Is mandatory
+
+   * - primary_validator_schedule
+     - Primary validator schedule
+     - `PrimaryValidatorSchedule`_
+     - 
+     - Yes
+
+
 
 Common types and models structure
 =================================
@@ -887,6 +1008,11 @@ Account state
      - `Node`_
      - 
      - No
+   * - primary_validator_schedule
+     - Primary validator schedule
+     - `PrimaryValidatorSchedule`_
+     - 
+     - No
 
 
 Node
@@ -923,6 +1049,32 @@ Node
      - `hexstr`_
      - "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001"
      - No
+
+
+PrimaryValidatorSchedule
+------------------------
+
+Primary validator schedule
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Example value
+     - Is mandatory
+
+   * - begin_block_number
+     - Begin block number
+     - integer
+     - 
+     - Yes
+   * - end_block_number
+     - End block number
+     - integer
+     - 
+     - Yes
 
 
 
