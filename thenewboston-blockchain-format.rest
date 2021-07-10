@@ -251,7 +251,7 @@ where "``xxxxxxxxxx``" is the last block number of the blockchain state file and
 
 Filename example of last block number 199 compressed with LZMA compression: ``0000000199-arf.msgpack.xz``.
 
-**Note:** Initial root account file filename is ``000000000.-arf.msgpack``.
+**Note:** Initial root account file filename is ``000000000!-arf.msgpack``.
 
 Blockchain state format
 ^^^^^^^^^^^^^^^^^^^^^^^
