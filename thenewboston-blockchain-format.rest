@@ -65,15 +65,15 @@ The general filename template is ``base-name.msgpack[.compressor]``:
 
 Supported compression algorithms:
 
-- gz
-- bz2
 - xz
+- bz2
+- gz
 
 
 Deserialization
 ---------------
 
-``base-name.msgpack[.(gz|bz2|xz)]`` === `Decompress`_ ==>
+``base-name.msgpack[.(xz|bz2|gz)]`` === `Decompress`_ ==>
 MessagePack_ binary: ``base-name.msgpack`` === `Deserialize from MessagePack`_ ==>
 In-memory MessagePack_ compacted object === `Uncompact`_ ==> In-memory MessagePack_ object
 
