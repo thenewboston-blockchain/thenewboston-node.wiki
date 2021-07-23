@@ -246,12 +246,12 @@ Blockchain state structure
 Blockchain state filename format
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Filename template is "``xxxxxxxxxx-arf.msgpack[.compressor]``"
+Filename template is "``xxxxxxxxxx-blockchain-state.msgpack[.compressor]``"
 where "``xxxxxxxxxx``" is the last block number of the blockchain state file and "``.compressor``" represents compression algorithm, if present.
 
-Filename example of last block number 199 compressed with LZMA compression: ``0000000199-arf.msgpack.xz``.
+Filename example of last block number 199 compressed with LZMA compression: ``0000000199-blockchain-state.msgpack.xz``.
 
-**Note:** Initial root account file filename is ``000000000!-arf.msgpack``.
+**Note:** Initial root account file filename is ``000000000!-blockchain-state.msgpack``.
 
 Blockchain state format
 ^^^^^^^^^^^^^^^^^^^^^^^
