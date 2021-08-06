@@ -370,31 +370,41 @@ Blockchain state
      - Example value
      - Is mandatory
 
+  
    * - account_states
      - Account number to account state map
      - object[`hexstr`_, `AccountState`_]
      - {"00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {}}
      - Yes
+  
+  
    * - last_block_number
      - Number of the last block included into the blockchain state (optional for blockchain genesis state)
      - integer
      - 5
      - No
+  
+  
    * - last_block_identifier
      - Identifier of the last block included into the blockchain state (optional for blockchain genesis state)
      - `hexstr`_
      - "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7"
      - No
+  
+  
    * - last_block_timestamp
      - Timestamp of the last block included into the blockchain state (optional for blockchain genesis state)
      - `datetime`_
      - "2021-05-19T10:34:05.054106"
      - No
+  
+  
    * - next_block_identifier
      - Identifier of the next block to be added on top of the blockchain state (optional for blockchain genesis state, blockchain state hash is used as next block identifier in this case)
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - No
+  
 
 
 
@@ -465,31 +475,35 @@ Blocks represent a description of change to the network.
      - Example value
      - Is mandatory
 
+  
    * - signer
      - Signer account number
      - `hexstr`_
      - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
+  
+  
    * - message
      - Message
      - `BlockMessage`_
      - 
      - Yes
+  
+  
    * - signature
      - Message signature
      - `hexstr`_
      - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
      - Yes
+  
+  
    * - hash
      - Hash
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - Yes
-   * - meta
-     - Meta
-     - object[string, any type]
-     - 
-     - No
+  
+  
 
 
 BlockMessage
@@ -506,36 +520,48 @@ Block message
      - Example value
      - Is mandatory
 
+  
    * - block_type
      - One of the `Block types`_
      - string
      - "ct"
      - Yes
+  
+  
    * - signed_change_request
      - Signed change request
      - `SignedChangeRequest`_
      - 
      - Yes
+  
+  
    * - timestamp
      - Timestamp
      - `datetime`_
      - "2021-06-20T12:41:02.994406"
      - Yes
+  
+  
    * - block_number
      - Block number
      - integer
      - 3
      - Yes
+  
+  
    * - block_identifier
      - Block identifier
      - `hexstr`_
      - "b0dabd367eb1ed670ab9ce4cef9d45106332f211c7b50ddd60dec4ae62711fb7"
      - Yes
+  
+  
    * - updated_account_states
      - Updated account states
      - object[`hexstr`_, `AccountState`_]
      - {"657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {}}
      - Yes
+  
 
 
 SignedChangeRequest
@@ -552,21 +578,27 @@ Signed change request
      - Example value
      - Is mandatory
 
+  
    * - signer
      - Signer account number
      - `hexstr`_
      - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
+  
+  
    * - message
      - Message
      - `SignedChangeRequestMessage`_
      - 
      - Yes
+  
+  
    * - signature
      - Message signature
      - `hexstr`_
      - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
      - Yes
+  
 
 
 
