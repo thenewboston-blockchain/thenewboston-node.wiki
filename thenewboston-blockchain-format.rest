@@ -400,6 +400,12 @@ Blockchain state
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
      - No
+    
+   * - meta
+     - Meta
+     - object[string, any type]
+     - 
+     - No
 
 
 
