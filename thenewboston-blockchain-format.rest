@@ -272,8 +272,8 @@ Blockchain state example
                     "fee_account": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
                     "fee_amount": 4,
                     "network_addresses": [
-                        "https://pv-non-existing.thenewboston.com:8000",
-                        "http://78.107.238.40:8000"
+                        "https://pv-non-existing.thenewboston.com:8555/",
+                        "http://78.107.238.40:8555/"
                     ]
                 },
                 "primary_validator_schedule": {
@@ -292,8 +292,8 @@ Blockchain state example
                 "node": {
                     "fee_amount": 3,
                     "network_addresses": [
-                        "https://node42-non-existing.thenewboston.com:8000",
-                        "http://78.107.238.42:8000"
+                        "https://node42-non-existing.thenewboston.com:8555/",
+                        "http://78.107.238.42:8555/"
                     ]
                 }
             },
@@ -304,10 +304,10 @@ Blockchain state example
                 }
             }
         },
-        "last_block_identifier": "375941e840e8af4156020b29b31f3881a633438288dc3c3362549800e1517bd0",
+        "last_block_identifier": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
         "last_block_number": 2,
         "last_block_timestamp": "2021-06-19T23:20:00",
-        "next_block_identifier": "5dcb3fb79e8ef53675b8ad3b1d22958adea40a0966138d48ad7e2081410d1d57"
+        "next_block_identifier": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838"
     }
 
 Compacted blockchain state example
@@ -326,8 +326,8 @@ Compacted blockchain state example
                     "fa": 4,
                     "fac": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
                     "na": [
-                        "https://pv-non-existing.thenewboston.com:8000",
-                        "http://78.107.238.40:8000"
+                        "https://pv-non-existing.thenewboston.com:8555/",
+                        "http://78.107.238.40:8555/"
                     ]
                 },
                 "pv": {
@@ -346,8 +346,8 @@ Compacted blockchain state example
                 "n": {
                     "fa": 3,
                     "na": [
-                        "https://node42-non-existing.thenewboston.com:8000",
-                        "http://78.107.238.42:8000"
+                        "https://node42-non-existing.thenewboston.com:8555/",
+                        "http://78.107.238.42:8555/"
                     ]
                 }
             },
@@ -358,10 +358,10 @@ Compacted blockchain state example
                 }
             }
         },
-        "li": "375941e840e8af4156020b29b31f3881a633438288dc3c3362549800e1517bd0",
+        "li": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
         "ln": 2,
         "lt": "2021-06-19T23:20:00",
-        "ni": "5dcb3fb79e8ef53675b8ad3b1d22958adea40a0966138d48ad7e2081410d1d57"
+        "ni": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838"
     }
 
 Format description
@@ -627,9 +627,9 @@ Coin transfer signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "375941e840e8af4156020b29b31f3881a633438288dc3c3362549800e1517bd0",
+        "hash": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
         "message": {
-            "block_identifier": "2b02ccb031574085580864936bd4e0b496f0095a13c9a36497d7725fd18bb80f",
+            "block_identifier": "e8001cc3c00dd86dcdf581835870b9480a4cc15a6fe4c40caf5ba128b49ad2c3",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
@@ -673,7 +673,7 @@ Coin transfer signed change request message
                 }
             }
         },
-        "signature": "3adf4e21fca5f138cf44f3d276694500cd8351813622c0aec8f97b826cbe9111bbd6a15f345f591773b5ef54f0865990661280efbdc78346e534c599017df80e",
+        "signature": "8192ce67a4887e6329c87a58ccb68d6d0c2ec1810fd433688ae4ef2ed603fdfe5b24a47f7b7bbb59755c3391669e4f28488bb85a9b10c683ac7bed5cf1069b05",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -684,9 +684,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "375941e840e8af4156020b29b31f3881a633438288dc3c3362549800e1517bd0",
+        "h": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
         "m": {
-            "bi": "2b02ccb031574085580864936bd4e0b496f0095a13c9a36497d7725fd18bb80f",
+            "bi": "e8001cc3c00dd86dcdf581835870b9480a4cc15a6fe4c40caf5ba128b49ad2c3",
             "bn": 1,
             "bt": "ct",
             "tr": {
@@ -731,7 +731,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "3adf4e21fca5f138cf44f3d276694500cd8351813622c0aec8f97b826cbe9111bbd6a15f345f591773b5ef54f0865990661280efbdc78346e534c599017df80e"
+        "si": "8192ce67a4887e6329c87a58ccb68d6d0c2ec1810fd433688ae4ef2ed603fdfe5b24a47f7b7bbb59755c3391669e4f28488bb85a9b10c683ac7bed5cf1069b05"
     }
 
 
@@ -816,9 +816,9 @@ Node declaration signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "2b02ccb031574085580864936bd4e0b496f0095a13c9a36497d7725fd18bb80f",
+        "hash": "e8001cc3c00dd86dcdf581835870b9480a4cc15a6fe4c40caf5ba128b49ad2c3",
         "message": {
-            "block_identifier": "07efe8ccdc291fd3b8c38b145b44696d574a24a50cdee49db5b1ad0289ed4c42",
+            "block_identifier": "c45834ac8a2ace02e453564023eac0cb8cb2a66732075fd948879230719e042c",
             "block_number": 0,
             "block_type": "nd",
             "signed_change_request": {
@@ -826,12 +826,12 @@ Node declaration signed change request message
                     "node": {
                         "fee_amount": 3,
                         "network_addresses": [
-                            "https://node42-non-existing.thenewboston.com:8000",
-                            "http://78.107.238.42:8000"
+                            "https://node42-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.42:8555/"
                         ]
                     }
                 },
-                "signature": "6d02306f31433af00993f3016b2950d850be2db9541f449867776a90e8d32688974c8f3f491b22d7cd1f3fcc6ed28e8cca8ac681a0cab24a5c082e772128d50c",
+                "signature": "6a308df104278cbc0c52b924270bd59c61ce5d21657728a4a7019b3aad878aa29840bc2f5c4dcbfd19184f1cdee764e51e236815e22147b20a615bfb6369d003",
                 "signer": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9"
             },
             "timestamp": "2021-06-19T23:13:22.003468",
@@ -840,14 +840,14 @@ Node declaration signed change request message
                     "node": {
                         "fee_amount": 3,
                         "network_addresses": [
-                            "https://node42-non-existing.thenewboston.com:8000",
-                            "http://78.107.238.42:8000"
+                            "https://node42-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.42:8555/"
                         ]
                     }
                 }
             }
         },
-        "signature": "953741a3f137cae93daf0490960d8282f9b5d4790595e2eb5902c96ed6a3b94f806ac1ed510aa65810b7dda53c684717f6d02fcd2bc0804055c5f09a7bb1ad06",
+        "signature": "cb1c2c18ed0d9ef01a4036e44c81f1b7ea53d969f44bff8476df49efdf2fc15d2500db785a26d1aaa6143503bc8e9f9b2f7887554808ef175896f153eaad7b0d",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -858,9 +858,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "2b02ccb031574085580864936bd4e0b496f0095a13c9a36497d7725fd18bb80f",
+        "h": "e8001cc3c00dd86dcdf581835870b9480a4cc15a6fe4c40caf5ba128b49ad2c3",
         "m": {
-            "bi": "07efe8ccdc291fd3b8c38b145b44696d574a24a50cdee49db5b1ad0289ed4c42",
+            "bi": "c45834ac8a2ace02e453564023eac0cb8cb2a66732075fd948879230719e042c",
             "bn": 0,
             "bt": "nd",
             "tr": {
@@ -868,13 +868,13 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     "n": {
                         "fa": 3,
                         "na": [
-                            "https://node42-non-existing.thenewboston.com:8000",
-                            "http://78.107.238.42:8000"
+                            "https://node42-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.42:8555/"
                         ]
                     }
                 },
                 "s": "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9",
-                "si": "6d02306f31433af00993f3016b2950d850be2db9541f449867776a90e8d32688974c8f3f491b22d7cd1f3fcc6ed28e8cca8ac681a0cab24a5c082e772128d50c"
+                "si": "6a308df104278cbc0c52b924270bd59c61ce5d21657728a4a7019b3aad878aa29840bc2f5c4dcbfd19184f1cdee764e51e236815e22147b20a615bfb6369d003"
             },
             "ts": "2021-06-19T23:13:22.003468",
             "u": {
@@ -882,15 +882,15 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     "n": {
                         "fa": 3,
                         "na": [
-                            "https://node42-non-existing.thenewboston.com:8000",
-                            "http://78.107.238.42:8000"
+                            "https://node42-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.42:8555/"
                         ]
                     }
                 }
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "953741a3f137cae93daf0490960d8282f9b5d4790595e2eb5902c96ed6a3b94f806ac1ed510aa65810b7dda53c684717f6d02fcd2bc0804055c5f09a7bb1ad06"
+        "si": "cb1c2c18ed0d9ef01a4036e44c81f1b7ea53d969f44bff8476df49efdf2fc15d2500db785a26d1aaa6143503bc8e9f9b2f7887554808ef175896f153eaad7b0d"
     }
 
 
@@ -925,9 +925,9 @@ Primary validator schedule signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "5dcb3fb79e8ef53675b8ad3b1d22958adea40a0966138d48ad7e2081410d1d57",
+        "hash": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838",
         "message": {
-            "block_identifier": "375941e840e8af4156020b29b31f3881a633438288dc3c3362549800e1517bd0",
+            "block_identifier": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
             "block_number": 2,
             "block_type": "pv",
             "signed_change_request": {
@@ -950,7 +950,7 @@ Primary validator schedule signed change request message
                 }
             }
         },
-        "signature": "1d8b4b19efe5f9e4a5dc1dbd6d98a26b9964f849e16a7c43ac14e69368ef8f140bc7cc012c441bc4693db0ae7fb1cf8a5109bf3408e6e948727125154f928709",
+        "signature": "6b85e7745c3ed32bf8d77412c401d9f537853d0f324f4cf3bbbf58d7663271462b7ce3b5a849305b93d8a11f475df0fd87c7bce7b932a0c7fe4b34a80f77c206",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -961,9 +961,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "5dcb3fb79e8ef53675b8ad3b1d22958adea40a0966138d48ad7e2081410d1d57",
+        "h": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838",
         "m": {
-            "bi": "375941e840e8af4156020b29b31f3881a633438288dc3c3362549800e1517bd0",
+            "bi": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
             "bn": 2,
             "bt": "pv",
             "tr": {
@@ -987,7 +987,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "1d8b4b19efe5f9e4a5dc1dbd6d98a26b9964f849e16a7c43ac14e69368ef8f140bc7cc012c441bc4693db0ae7fb1cf8a5109bf3408e6e948727125154f928709"
+        "si": "6b85e7745c3ed32bf8d77412c401d9f537853d0f324f4cf3bbbf58d7663271462b7ce3b5a849305b93d8a11f475df0fd87c7bce7b932a0c7fe4b34a80f77c206"
     }
 
 
