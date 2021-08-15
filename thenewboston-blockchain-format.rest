@@ -436,13 +436,18 @@ Block chunk file structure
 Block chunk filename format
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Filename template is "``xxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyy-block-chunk.msgpack[.compressor]``"
-where "``xxxxxxxxxxxxxxxxxxxx``" is the first block number of the block chunk file,
-"``yyyyyyyyyyyyyyyyyyyy``" is the last block number of the block chunk file,
-and "``.compressor``" represents compression algorithm, if present.
+Filename template is "``yyyyyyyyyyyyyyyyyyyy-zzzzzzzzzzzzzzzzzzzz-block-chunk.msgpack[.compressor]``"
+where "``yyyyyyyyyyyyyyyyyyyy``" is the first block number of the block chunk file,
+"``zzzzzzzzzzzzzzzzzzzz``" is the last block number of the block chunk file,
+and "``.compressor``" represents compression algorithm, if present. Special magic value for
+last block number equal to string '``xxxxxxxxxxxxxxxxxxxx``' is used to
+denote incomplete block chunk file (not containing all blocks yet it supposed to hold). In this
+case actual last block in the file should be derived by examining the content of the file.
 
-Filename example of block chunk file for block from 100 to 199 compressed with LZMA compression: ``00000000000000000100-00000000000000000199-block-chunk.msgpack``
+Filename example of block chunk file for blocks from 100 to 199 compressed with LZMA compression: ``00000000000000000100-00000000000000000199-block-chunk.msgpack.xz``.
 
+Filename example of incomplete block chunk file for blocks from 200 to 299: ``00000000000000000200-xxxxxxxxxxxxxxxxxxxx-block-chunk.msgpack``
+(it is not compressed yet, because new blocks to be appended to it).
 
 Block chunk file format
 ^^^^^^^^^^^^^^^^^^^^^^^
