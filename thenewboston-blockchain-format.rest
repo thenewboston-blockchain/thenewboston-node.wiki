@@ -14,7 +14,7 @@ Directory structure
 +-------------------------------------+------------------------------------+
 | `Blockchain state files`_ directory | ``+---blockchain-states/``         |
 +-------------------------------------+------------------------------------+
-| `Block chunk files`_ directory      | ``+---blocks/``                    |
+| `Block chunk files`_ directory      | ``+---block-chunks/``              |
 +-------------------------------------+------------------------------------+
 
 Directory nesting
@@ -427,7 +427,7 @@ Blockchain state
 Block chunk files
 =================
 
-Blockchain state files are saved to ``/path/to/blockchain/root/blocks/``
+Blockchain state files are saved to ``/path/to/blockchain/root/block-chunks/``
 in a nested directory structure, as described in section `Directory nesting`_.
 
 For example, a file named ``00012300000000000100-00012300000000000199-block-chunk.msgpack.xz`` will be saved to
