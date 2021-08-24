@@ -17,41 +17,6 @@ Directory structure
 | `Block chunk files`_ directory      | ``+---block-chunks/``              |
 +-------------------------------------+------------------------------------+
 
-Directory nesting
-=================
-
-For filesystem access optimization, files are saved to ``8``
-levels of nested directories. These store both blockchain state files and block chunk files.
-
-+---------------------------------+---------------------------------------------------------------+
-| Content                         | Path                                                          |
-+=================================+===============================================================+
-| A root directory                | ``/path/to/blockchain/root/file-type-specific-directory``     |
-+---------------------------------+---------------------------------------------------------------+
-| 0 level subdirectory            | ``+---0-th character of filename``                            |
-+---------------------------------+---------------------------------------------------------------+
-| 1 level subdirectory            | ``.  +---1-th character of filename``                         |
-+---------------------------------+---------------------------------------------------------------+
-| 2 level subdirectory            | ``.     +---2-th character of filename``                      |
-+---------------------------------+---------------------------------------------------------------+
-| 3 level subdirectory            | ``.        +---3-th character of filename``                   |
-+---------------------------------+---------------------------------------------------------------+
-| 4 level subdirectory            | ``.           +---4-th character of filename``                |
-+---------------------------------+---------------------------------------------------------------+
-| 5 level subdirectory            | ``.              +---5-th character of filename``             |
-+---------------------------------+---------------------------------------------------------------+
-| 6 level subdirectory            | ``.                 +---6-th character of filename``          |
-+---------------------------------+---------------------------------------------------------------+
-| 7 level subdirectory            | ``.                    +---7-th character of filename``       |
-+---------------------------------+---------------------------------------------------------------+
-
-
-Examples:
-
-- ``0000100199-arf.msgpack.xz`` to be saved to ``/path/to/blockchain/root/0/0/0/0/1/0/0/1/0000100199-arf.msgpack.xz``
-- ``00012300000000000100-00012300000000000199-block-chunk.msgpack.xz`` to be saved to
-  ``/path/to/blockchain/root/0/0/0/1/2/3/0/0/00012300000000000100-00012300000000000199-block-chunk.msgpack.xz``
-
 Files format
 ============
 Although blockchain state files and block chunk files have the same format, their
@@ -238,7 +203,43 @@ Blockchain state files directory
 --------------------------------
 
 Blockchain states are saved to ``/path/to/blockchain/root/blockchain-states/``
-in a nested directory structure, as described in section `Directory nesting`_.
+in a nested directory structure.
+
+For filesystem access optimization files are saved to ``8``
+levels of nested directories.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Content
+     - Path
+   * - A root directory
+     - ``/path/to/blockchain/root/blockchain-states/``
+
+   * - 0 level subdirectory
+     - ``+---0-th character of filename``                           
+
+   * - 1 level subdirectory
+     - ``.  +---1-th character of filename``                        
+
+   * - 2 level subdirectory
+     - ``.     +---2-th character of filename``                     
+
+   * - 3 level subdirectory
+     - ``.        +---3-th character of filename``                  
+
+   * - 4 level subdirectory
+     - ``.           +---4-th character of filename``               
+
+   * - 5 level subdirectory
+     - ``.              +---5-th character of filename``            
+
+   * - 6 level subdirectory
+     - ``.                 +---6-th character of filename``         
+
+   * - 7 level subdirectory
+     - ``.                    +---7-th character of filename``      
+
 
 For example, a file named ``0000100199-arf.msgpack.xz`` will be saved to
 ``/path/to/blockchain/root/0/0/0/0/1/0/0/1/0000100199-arf.msgpack.xz``
@@ -428,7 +429,44 @@ Block chunk files
 =================
 
 Blockchain state files are saved to ``/path/to/blockchain/root/block-chunks/``
-in a nested directory structure, as described in section `Directory nesting`_.
+in a nested directory structure.
+
+For filesystem access optimization files are saved to ``8``
+levels of nested directories.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Content
+     - Path
+   * - A root directory
+     - ``/path/to/blockchain/root/block-chunks/``
+
+   * - 0 level subdirectory
+     - ``+---0-th character of filename``                           
+
+   * - 1 level subdirectory
+     - ``.  +---1-th character of filename``                        
+
+   * - 2 level subdirectory
+     - ``.     +---2-th character of filename``                     
+
+   * - 3 level subdirectory
+     - ``.        +---3-th character of filename``                  
+
+   * - 4 level subdirectory
+     - ``.           +---4-th character of filename``               
+
+   * - 5 level subdirectory
+     - ``.              +---5-th character of filename``            
+
+   * - 6 level subdirectory
+     - ``.                 +---6-th character of filename``         
+
+   * - 7 level subdirectory
+     - ``.                    +---7-th character of filename``      
+
+
 
 For example, a file named ``00012300000000000100-00012300000000000199-block-chunk.msgpack.xz`` will be saved to
 ``/path/to/blockchain/root/0/0/0/1/2/3/0/0/00012300000000000100-00012300000000000199-block-chunk.msgpack.xz``
