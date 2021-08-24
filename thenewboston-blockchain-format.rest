@@ -68,22 +68,22 @@ The general filename template is ``base-name.msgpack[.compressor]``:
 
 Supported compression algorithms:
 
-- xz
 - bz2
 - gz
+- xz
 
 
 Deserialization
 ---------------
 
-``base-name.msgpack[.(xz|bz2|gz)]`` === `Decompress`_ ==>
+``base-name.msgpack[.(bz2|gz|xz)]`` === `Decompress`_ ==>
 MessagePack_ binary: ``base-name.msgpack`` === `Deserialize from MessagePack`_ ==>
 In-memory MessagePack_ compacted object === `Uncompact`_ ==> In-memory MessagePack_ object
 
 Decompress
 ^^^^^^^^^^
 
-Use corresponding decompression algorithm. For example, in Python use::
+Use corresponding decompression algorithm. For example, in Python uses::
 
     DECOMPRESSION_FUNCTIONS = {
         'gz': gzip.decompress,
