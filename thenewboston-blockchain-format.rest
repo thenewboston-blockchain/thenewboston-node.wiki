@@ -241,8 +241,8 @@ levels of nested directories.
      - ``.                    +---7-th character of filename``      
 
 
-For example, a file named ``0000100199-arf.msgpack.xz`` will be saved to
-``/path/to/blockchain/root/0/0/0/0/1/0/0/1/0000100199-arf.msgpack.xz``
+For example, a file named ``00000000000000100199-arf.msgpack.xz`` will be saved to
+``/path/to/blockchain/root/0/0/0/0/0/0/0/0/00000000000000100199-arf.msgpack.xz``
 
 Blockchain state structure
 --------------------------
