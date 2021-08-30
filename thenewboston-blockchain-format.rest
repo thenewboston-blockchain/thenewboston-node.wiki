@@ -266,52 +266,55 @@ Blockchain state example
 .. code-block:: JSON
 
     {
-        "account_states": {
-            "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
-                "balance": 281474976709449,
-                "balance_lock": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
-            },
-            "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
-                "node": {
-                    "fee_account": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
-                    "fee_amount": 4,
-                    "network_addresses": [
-                        "https://pv-non-existing.thenewboston.com:8555/",
-                        "http://78.107.238.40:8555/"
-                    ]
+        "message": {
+            "account_states": {
+                "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                    "balance": 281474976709449,
+                    "balance_lock": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
                 },
-                "primary_validator_schedule": {
-                    "begin_block_number": 0,
-                    "end_block_number": 99
+                "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
+                    "node": {
+                        "fee_account": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
+                        "fee_amount": 4,
+                        "network_addresses": [
+                            "https://pv-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.40:8555/"
+                        ]
+                    },
+                    "primary_validator_schedule": {
+                        "begin_block_number": 0,
+                        "end_block_number": 99
+                    }
+                },
+                "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
+                    "balance": 1200
+                },
+                "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
+                    "balance": 4
+                },
+                "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                    "balance": 3,
+                    "node": {
+                        "fee_amount": 3,
+                        "network_addresses": [
+                            "https://node42-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.42:8555/"
+                        ]
+                    }
+                },
+                "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7": {
+                    "primary_validator_schedule": {
+                        "begin_block_number": 100,
+                        "end_block_number": 199
+                    }
                 }
             },
-            "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
-                "balance": 1200
-            },
-            "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
-                "balance": 4
-            },
-            "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
-                "balance": 3,
-                "node": {
-                    "fee_amount": 3,
-                    "network_addresses": [
-                        "https://node42-non-existing.thenewboston.com:8555/",
-                        "http://78.107.238.42:8555/"
-                    ]
-                }
-            },
-            "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7": {
-                "primary_validator_schedule": {
-                    "begin_block_number": 100,
-                    "end_block_number": 199
-                }
-            }
+            "last_block_identifier": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
+            "last_block_number": 2,
+            "last_block_timestamp": "2021-06-19T23:20:00",
+            "next_block_identifier": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838"
         },
-        "last_block_identifier": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
-        "last_block_number": 2,
-        "last_block_timestamp": "2021-06-19T23:20:00",
-        "next_block_identifier": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838"
+        "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
 Compacted blockchain state example
@@ -320,52 +323,55 @@ Compacted blockchain state example
 .. code-block:: JSON
 
     {
-        "a": {
-            "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
-                "b": 281474976709449,
-                "bl": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
-            },
-            "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
-                "n": {
-                    "fa": 4,
-                    "fac": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
-                    "na": [
-                        "https://pv-non-existing.thenewboston.com:8555/",
-                        "http://78.107.238.40:8555/"
-                    ]
+        "m": {
+            "a": {
+                "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
+                    "b": 281474976709449,
+                    "bl": "7cb0b65d8b2d509f0a810569472c133a98abda929bf188a880f015d1a99dc30c"
                 },
-                "pv": {
-                    "bb": 0,
-                    "eb": 99
+                "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
+                    "n": {
+                        "fa": 4,
+                        "fac": "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001",
+                        "na": [
+                            "https://pv-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.40:8555/"
+                        ]
+                    },
+                    "pv": {
+                        "bb": 0,
+                        "eb": 99
+                    }
+                },
+                "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
+                    "b": 1200
+                },
+                "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
+                    "b": 4
+                },
+                "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
+                    "b": 3,
+                    "n": {
+                        "fa": 3,
+                        "na": [
+                            "https://node42-non-existing.thenewboston.com:8555/",
+                            "http://78.107.238.42:8555/"
+                        ]
+                    }
+                },
+                "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7": {
+                    "pv": {
+                        "bb": 100,
+                        "eb": 199
+                    }
                 }
             },
-            "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
-                "b": 1200
-            },
-            "7a5dc06babda703a7d2d8ea18d3309a0c5e6830a25bac03e69633d283244e001": {
-                "b": 4
-            },
-            "accf7efe1b2ae044f25b98c38cffa3d6992b82e271c71353df549cbab7abaaf9": {
-                "b": 3,
-                "n": {
-                    "fa": 3,
-                    "na": [
-                        "https://node42-non-existing.thenewboston.com:8555/",
-                        "http://78.107.238.42:8555/"
-                    ]
-                }
-            },
-            "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7": {
-                "pv": {
-                    "bb": 100,
-                    "eb": 199
-                }
-            }
+            "li": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
+            "ln": 2,
+            "lt": "2021-06-19T23:20:00",
+            "ni": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838"
         },
-        "li": "e3f5c58d45267e1a9e88aa1908506051630e1fc93e3ef846b2b6fec1ccde6ffd",
-        "ln": 2,
-        "lt": "2021-06-19T23:20:00",
-        "ni": "234e138950fbd1c541f26dbbb4df61b8f6da9a4c902704133ae252b540ccd838"
+        "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
 Format description
@@ -376,6 +382,46 @@ BlockchainState
 """""""""""""""
 
 Blockchain state
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Type
+     - Example value
+     - Is mandatory
+
+    
+   * - signer
+     - Signer account number
+     - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
+     - Yes
+    
+   * - message
+     - Message
+     - `BlockchainStateMessage`_
+     - 
+     - Yes
+    
+   * - signature
+     - Message signature
+     - `hexstr`_
+     - "047185123de32d69184b93ae1f1d6a0228f0cfe477d7130f3318e620e481d4372090f013de5441278feda65ddd2b79daac62ee89870acb4834a27a1a10368b0b"
+     - Yes
+    
+   * - meta
+     - Meta
+     - object[string, any type]
+     - 
+     - No
+
+
+BlockchainStateMessage
+""""""""""""""""""""""
+
+Blockchain state message
 
 .. list-table::
    :header-rows: 1
@@ -415,12 +461,6 @@ Blockchain state
      - Identifier of the next block to be added on top of the blockchain state (optional for blockchain genesis state, blockchain state hash is used as next block identifier in this case)
      - `hexstr`_
      - "dc6671e1132cbb7ecbc190bf145b5a5cfb139ca502b5d66aafef4d096f4d2709"
-     - No
-    
-   * - meta
-     - Meta
-     - object[string, any type]
-     - 
      - No
 
 
