@@ -389,17 +389,17 @@ Blockchain state
      - Is mandatory
 
     
-   * - signer
-     - Signer account number
-     - `hexstr`_
-     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
-     - Yes
-    
    * - message
      - Message
      - `BlockchainStateMessage`_
      - 
      - Yes
+    
+   * - signer
+     - Signer account number
+     - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
+     - No
     
    * - signature
      - Message signature
@@ -566,16 +566,16 @@ Blocks represent a description of change to the network.
      - Is mandatory
 
     
-   * - signer
-     - Signer account number
-     - `hexstr`_
-     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
-     - Yes
-    
    * - message
      - Message
      - `BlockMessage`_
      - 
+     - Yes
+    
+   * - signer
+     - Signer account number
+     - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
     
    * - signature
@@ -659,16 +659,16 @@ Signed change request
      - Is mandatory
 
     
-   * - signer
-     - Signer account number
-     - `hexstr`_
-     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
-     - Yes
-    
    * - message
      - Message
      - `SignedChangeRequestMessage`_
      - 
+     - Yes
+    
+   * - signer
+     - Signer account number
+     - `hexstr`_
+     - "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
      - Yes
     
    * - signature
