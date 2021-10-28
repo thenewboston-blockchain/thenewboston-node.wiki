@@ -174,6 +174,10 @@ Restore human readable key names
      - ->
      - signed_change_request
 
+   * - rt
+     - ->
+     - signed_change_request_type
+
    * - s
      - ->
      - signer
@@ -270,7 +274,7 @@ Blockchain state example
             "account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
-                    "balance_lock": "93daa598feb6481503d1b3a383f0e7cdd13a4d1a9ff6e712c1e21e56d9a58aaf"
+                    "balance_lock": "a79a1177d08142fd3c8c5d2b5719058433f2f76915c8ba418ffbd1e41d0bae5b"
                 },
                 "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                     "node": {
@@ -307,10 +311,10 @@ Blockchain state example
                     }
                 }
             },
-            "last_block_identifier": "7841083f5cf898527b9eac0178e3d10200cfe1e5f654a568a0a07eefca44aedc",
+            "last_block_identifier": "5df206a2fcfc32ceb5ab93e0ccd9c94798fce5b78ed987a6ce032bf3e01a2e09",
             "last_block_number": 2,
             "last_block_timestamp": "2021-06-19T23:20:00",
-            "next_block_identifier": "d697cfe96fd17e86e0d3a7fcc231b017fb3e62f4cabafe5ca36622ebd0e077be"
+            "next_block_identifier": "b289feff213df06d3c700fb4f30f38dda46e708e617c7619a95c62e973dab32c"
         },
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
@@ -325,7 +329,7 @@ Compacted blockchain state example
             "a": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
-                    "bl": "93daa598feb6481503d1b3a383f0e7cdd13a4d1a9ff6e712c1e21e56d9a58aaf"
+                    "bl": "a79a1177d08142fd3c8c5d2b5719058433f2f76915c8ba418ffbd1e41d0bae5b"
                 },
                 "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6": {
                     "n": {
@@ -362,10 +366,10 @@ Compacted blockchain state example
                     }
                 }
             },
-            "li": "7841083f5cf898527b9eac0178e3d10200cfe1e5f654a568a0a07eefca44aedc",
+            "li": "5df206a2fcfc32ceb5ab93e0ccd9c94798fce5b78ed987a6ce032bf3e01a2e09",
             "ln": 2,
             "lt": "2021-06-19T23:20:00",
-            "ni": "d697cfe96fd17e86e0d3a7fcc231b017fb3e62f4cabafe5ca36622ebd0e077be"
+            "ni": "b289feff213df06d3c700fb4f30f38dda46e708e617c7619a95c62e973dab32c"
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
@@ -704,14 +708,15 @@ Coin transfer signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "7841083f5cf898527b9eac0178e3d10200cfe1e5f654a568a0a07eefca44aedc",
+        "hash": "5df206a2fcfc32ceb5ab93e0ccd9c94798fce5b78ed987a6ce032bf3e01a2e09",
         "message": {
-            "block_identifier": "db25c40a3baeb79cf267636e0c37cf4760648edf4b783326002524ab88db53e7",
+            "block_identifier": "46a2d8d888edcbb90c6519dfd9701615bd85db4feff83cee5435256ccf23932c",
             "block_number": 1,
             "block_type": "ct",
             "signed_change_request": {
                 "message": {
                     "balance_lock": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
+                    "signed_change_request_type": "ct",
                     "txs": [
                         {
                             "amount": 1200,
@@ -730,14 +735,14 @@ Coin transfer signed change request message
                         }
                     ]
                 },
-                "signature": "93d540ae8ff0a02cea28ec306243c0f209258dac2129a02ce5a13fab83d6e533bfc1172cb2882b38710680eb2407b211bf92d9229d8d20bda5744b3dc1a8d709",
+                "signature": "cb96858ffd6d03dddab188d0fb3311444f5b52e0f2589d14c2b9705540282a07cad7b4e246555247f372122775ae6d5065182af3dd3437b13c2e75cc1102b50f",
                 "signer": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6"
             },
             "timestamp": "2021-06-19T23:15:45.575678",
             "updated_account_states": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "balance": 281474976709449,
-                    "balance_lock": "93daa598feb6481503d1b3a383f0e7cdd13a4d1a9ff6e712c1e21e56d9a58aaf"
+                    "balance_lock": "a79a1177d08142fd3c8c5d2b5719058433f2f76915c8ba418ffbd1e41d0bae5b"
                 },
                 "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
                     "balance": 1200
@@ -750,7 +755,7 @@ Coin transfer signed change request message
                 }
             }
         },
-        "signature": "370135eecc3587373b606cc81efaf1e2910831faba93cfaa24a7dcddf2cc2ed20039cad00c711967feac3dbc3223eced111467697558373e6c200b4c84568304",
+        "signature": "2e966587bbb3c50aadac296ad6ef12998072dde3ce68d4cbea3fc9b83a5bb51fa1c141269412e5703eee6f2547f9a2b16c32f6d80db84ba49c03079371eaa70a",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -761,14 +766,15 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "7841083f5cf898527b9eac0178e3d10200cfe1e5f654a568a0a07eefca44aedc",
+        "h": "5df206a2fcfc32ceb5ab93e0ccd9c94798fce5b78ed987a6ce032bf3e01a2e09",
         "m": {
-            "bi": "db25c40a3baeb79cf267636e0c37cf4760648edf4b783326002524ab88db53e7",
+            "bi": "46a2d8d888edcbb90c6519dfd9701615bd85db4feff83cee5435256ccf23932c",
             "bn": 1,
             "bt": "ct",
             "tr": {
                 "m": {
                     "bl": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
+                    "rt": "ct",
                     "t": [
                         {
                             "at": 1200,
@@ -788,13 +794,13 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     ]
                 },
                 "s": "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6",
-                "si": "93d540ae8ff0a02cea28ec306243c0f209258dac2129a02ce5a13fab83d6e533bfc1172cb2882b38710680eb2407b211bf92d9229d8d20bda5744b3dc1a8d709"
+                "si": "cb96858ffd6d03dddab188d0fb3311444f5b52e0f2589d14c2b9705540282a07cad7b4e246555247f372122775ae6d5065182af3dd3437b13c2e75cc1102b50f"
             },
             "ts": "2021-06-19T23:15:45.575678",
             "u": {
                 "00f3d2477317d53bcc2a410decb68c769eea2f0d74b679369b7417e198bd97b6": {
                     "b": 281474976709449,
-                    "bl": "93daa598feb6481503d1b3a383f0e7cdd13a4d1a9ff6e712c1e21e56d9a58aaf"
+                    "bl": "a79a1177d08142fd3c8c5d2b5719058433f2f76915c8ba418ffbd1e41d0bae5b"
                 },
                 "7584e5ad3f3d29f44179be133790dc94b52dd2e671b9b96694faa36bcc14c135": {
                     "b": 1200
@@ -808,7 +814,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "370135eecc3587373b606cc81efaf1e2910831faba93cfaa24a7dcddf2cc2ed20039cad00c711967feac3dbc3223eced111467697558373e6c200b4c84568304"
+        "si": "2e966587bbb3c50aadac296ad6ef12998072dde3ce68d4cbea3fc9b83a5bb51fa1c141269412e5703eee6f2547f9a2b16c32f6d80db84ba49c03079371eaa70a"
     }
 
 
@@ -824,6 +830,12 @@ Byte arrays are shown as hexadecimals for representation purposes:
      - Example value
      - Is mandatory
 
+    
+   * - signed_change_request_type
+     - Signed change request type
+     - string
+     - 
+     - Yes
     
    * - balance_lock
      - Sender balance lock
@@ -893,7 +905,7 @@ Node declaration signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "db25c40a3baeb79cf267636e0c37cf4760648edf4b783326002524ab88db53e7",
+        "hash": "46a2d8d888edcbb90c6519dfd9701615bd85db4feff83cee5435256ccf23932c",
         "message": {
             "block_identifier": "c45834ac8a2ace02e453564023eac0cb8cb2a66732075fd948879230719e042c",
             "block_number": 0,
@@ -906,9 +918,10 @@ Node declaration signed change request message
                             "https://node42-non-existing.thenewboston.com:8555/",
                             "http://78.107.238.42:8555/"
                         ]
-                    }
+                    },
+                    "signed_change_request_type": "nd"
                 },
-                "signature": "32ee4b042c6e4e75e0fdcc98569c35642b24629fc322df2a6f6887acf4ada639e44dc93127ac36b97b9e577b612b4d13392371b1f6ff6819b00244b8e65b0903",
+                "signature": "86bd8d4654088e79ed12db0306fbc67b74330e7f4a3b98fb4c86dd2f08e63204893f88507838cc254ac14f667fe66e060a82e7e38f9f536258eef8bb77f7b408",
                 "signer": "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7"
             },
             "timestamp": "2021-06-19T23:13:22.003468",
@@ -924,7 +937,7 @@ Node declaration signed change request message
                 }
             }
         },
-        "signature": "208ed4c041dc0d98f63a625f5af49af0cada47d91a86de233935150df28bb6612f46ae907d8631b3ac485725bd20a0c2428ae4ce9822b7fd84592e5b0db9c803",
+        "signature": "1a7925eb00aa7b390078e33f51a5e59127a155786c6aeafcf2e6d695375e88d651af61c956e25eb5055d74fdc099e8d14658001a4f30649871c24257788fb506",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -935,7 +948,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "db25c40a3baeb79cf267636e0c37cf4760648edf4b783326002524ab88db53e7",
+        "h": "46a2d8d888edcbb90c6519dfd9701615bd85db4feff83cee5435256ccf23932c",
         "m": {
             "bi": "c45834ac8a2ace02e453564023eac0cb8cb2a66732075fd948879230719e042c",
             "bn": 0,
@@ -948,10 +961,11 @@ Byte arrays are shown as hexadecimals for representation purposes:
                             "https://node42-non-existing.thenewboston.com:8555/",
                             "http://78.107.238.42:8555/"
                         ]
-                    }
+                    },
+                    "rt": "nd"
                 },
                 "s": "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7",
-                "si": "32ee4b042c6e4e75e0fdcc98569c35642b24629fc322df2a6f6887acf4ada639e44dc93127ac36b97b9e577b612b4d13392371b1f6ff6819b00244b8e65b0903"
+                "si": "86bd8d4654088e79ed12db0306fbc67b74330e7f4a3b98fb4c86dd2f08e63204893f88507838cc254ac14f667fe66e060a82e7e38f9f536258eef8bb77f7b408"
             },
             "ts": "2021-06-19T23:13:22.003468",
             "u": {
@@ -967,7 +981,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "208ed4c041dc0d98f63a625f5af49af0cada47d91a86de233935150df28bb6612f46ae907d8631b3ac485725bd20a0c2428ae4ce9822b7fd84592e5b0db9c803"
+        "si": "1a7925eb00aa7b390078e33f51a5e59127a155786c6aeafcf2e6d695375e88d651af61c956e25eb5055d74fdc099e8d14658001a4f30649871c24257788fb506"
     }
 
 
@@ -983,6 +997,12 @@ Byte arrays are shown as hexadecimals for representation purposes:
      - Example value
      - Is mandatory
 
+    
+   * - signed_change_request_type
+     - Signed change request type
+     - string
+     - 
+     - Yes
     
    * - node
      - Node
@@ -1002,9 +1022,9 @@ Primary validator schedule signed change request message
 .. code-block:: JSON
 
     {
-        "hash": "d697cfe96fd17e86e0d3a7fcc231b017fb3e62f4cabafe5ca36622ebd0e077be",
+        "hash": "b289feff213df06d3c700fb4f30f38dda46e708e617c7619a95c62e973dab32c",
         "message": {
-            "block_identifier": "7841083f5cf898527b9eac0178e3d10200cfe1e5f654a568a0a07eefca44aedc",
+            "block_identifier": "5df206a2fcfc32ceb5ab93e0ccd9c94798fce5b78ed987a6ce032bf3e01a2e09",
             "block_number": 2,
             "block_type": "pv",
             "signed_change_request": {
@@ -1012,9 +1032,10 @@ Primary validator schedule signed change request message
                     "primary_validator_schedule": {
                         "begin_block_number": 100,
                         "end_block_number": 199
-                    }
+                    },
+                    "signed_change_request_type": "pv"
                 },
-                "signature": "fc73e9da1cde171c2efc8ebc79d9a8d03f39fabf82576f7c06bab51e94c99b1de8b8a4c044f1f4c940c4925e4cc62f95e0b6974c53736009cc10964973aa4907",
+                "signature": "22f31472949448168d915a1b5b6aed355df6030a3eeba9b15e97da57ab3ee430bde0b0d3afbd183fca859669ce879e2bf9b2def445f22ffd7e641b4db4d94a0b",
                 "signer": "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7"
             },
             "timestamp": "2021-06-19T23:20:00",
@@ -1027,7 +1048,7 @@ Primary validator schedule signed change request message
                 }
             }
         },
-        "signature": "c137ac44f26958dc295eb1eadb1206039358638d111bf954d242454dc73e9018118a8a10158dcffd8ac7b89146484cf94178c1c7d0455d6e34923dcd3a1feb00",
+        "signature": "9e262c63e4e3b24f3d3ebb80619e630aca7d4daa617a4141b9b61eabc87d7819d6c590052707926025c19197d3c243a26e3c8c2163d58a016635fbffe95af60c",
         "signer": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6"
     }
 
@@ -1038,9 +1059,9 @@ Byte arrays are shown as hexadecimals for representation purposes:
 .. code-block:: JSON
 
     {
-        "h": "d697cfe96fd17e86e0d3a7fcc231b017fb3e62f4cabafe5ca36622ebd0e077be",
+        "h": "b289feff213df06d3c700fb4f30f38dda46e708e617c7619a95c62e973dab32c",
         "m": {
-            "bi": "7841083f5cf898527b9eac0178e3d10200cfe1e5f654a568a0a07eefca44aedc",
+            "bi": "5df206a2fcfc32ceb5ab93e0ccd9c94798fce5b78ed987a6ce032bf3e01a2e09",
             "bn": 2,
             "bt": "pv",
             "tr": {
@@ -1048,10 +1069,11 @@ Byte arrays are shown as hexadecimals for representation purposes:
                     "pv": {
                         "bb": 100,
                         "eb": 199
-                    }
+                    },
+                    "rt": "pv"
                 },
                 "s": "b8a2d519d5cfa5ecc28966f3a1cb222aca7e25a553a260e50255159364eb4ff7",
-                "si": "fc73e9da1cde171c2efc8ebc79d9a8d03f39fabf82576f7c06bab51e94c99b1de8b8a4c044f1f4c940c4925e4cc62f95e0b6974c53736009cc10964973aa4907"
+                "si": "22f31472949448168d915a1b5b6aed355df6030a3eeba9b15e97da57ab3ee430bde0b0d3afbd183fca859669ce879e2bf9b2def445f22ffd7e641b4db4d94a0b"
             },
             "ts": "2021-06-19T23:20:00",
             "u": {
@@ -1064,7 +1086,7 @@ Byte arrays are shown as hexadecimals for representation purposes:
             }
         },
         "s": "657cf373f6f8fb72854bd302269b8b2b3576e3e2a686bd7d0a112babaa1790c6",
-        "si": "c137ac44f26958dc295eb1eadb1206039358638d111bf954d242454dc73e9018118a8a10158dcffd8ac7b89146484cf94178c1c7d0455d6e34923dcd3a1feb00"
+        "si": "9e262c63e4e3b24f3d3ebb80619e630aca7d4daa617a4141b9b61eabc87d7819d6c590052707926025c19197d3c243a26e3c8c2163d58a016635fbffe95af60c"
     }
 
 
@@ -1080,6 +1102,12 @@ Byte arrays are shown as hexadecimals for representation purposes:
      - Example value
      - Is mandatory
 
+    
+   * - signed_change_request_type
+     - Signed change request type
+     - string
+     - 
+     - Yes
     
    * - primary_validator_schedule
      - Primary validator schedule
